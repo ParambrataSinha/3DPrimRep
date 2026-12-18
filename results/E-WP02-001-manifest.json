@@ -1,0 +1,85 @@
+{
+  "attempts": {
+    "A01": "OpenMP conflict at import",
+    "A02": "np.float failure during parity",
+    "A03": {
+      "controls": 33,
+      "cpu_seconds": null,
+      "gpu_hours": 0,
+      "peak_rss_bytes": null,
+      "seconds_to_last_record": 25.9,
+      "written": 11922
+    },
+    "resume": {
+      "reused": 11922,
+      "seconds_to_last_record": 3.7,
+      "written": 0
+    }
+  },
+  "base_git": "1dbe6ae62229e537af78408ddab9ac6681015c48",
+  "date_utc": "2026-12-18",
+  "experiment": "E-WP02-001",
+  "local_files_sha256": {
+    "inputs.json": "ff9b83066b978095f94dac1105626da9c9d5013fb45c5c4438b8ed14479ff4d4",
+    "inventory.json": "775a65f30dac231d4d7d52656dd5a529c822839e814e668c743c92142832b4d2",
+    "parity.json": "25db8a388c801e03ef4393de6a41c0b8c1b7c4e6f5876fa48b3dfb98e759b127",
+    "provisional.json": "9561428ffc70d0fd9f734f6a362db274a92042ff1f23d1125e1c57c9777dffeb",
+    "structural.json": "0ad185088966a88a1195bb4e31437122f5ea38222dee474bc308d04bd1b62010"
+  },
+  "machine": {
+    "cpu": "Apple M4",
+    "logical_cpus": 10,
+    "packages": {
+      "Jinja2": "3.1.6",
+      "MarkupSafe": "3.0.4",
+      "Pygments": "2.21.0",
+      "faiss-cpu": "1.16.1",
+      "filelock": "4.3.2",
+      "fsspec": "2026.9.0",
+      "iniconfig": "2.3.1",
+      "mpmath": "1.3.0",
+      "networkx": "3.7",
+      "numpy": "2.5.5",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "pytest": "9.2.0",
+      "scipy": "1.18.1",
+      "setuptools": "84.2.1",
+      "sympy": "1.14.0",
+      "torch": "2.15.0",
+      "typing_extensions": "4.16.0"
+    },
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "python": "3.13.5",
+    "ram_bytes": 17179869184
+  },
+  "report_sha256": "0ad185088966a88a1195bb4e31437122f5ea38222dee474bc308d04bd1b62010",
+  "settings": {
+    "compatibility": "executor-local np.float = float in both native and traced paths",
+    "libomp": "torch/lib",
+    "parity_seed": "3dprimrep-parity-v1",
+    "precision": "torch.float32",
+    "split_seed": "3dprimrep-sprint0-split-v1",
+    "threads_per_worker": 1,
+    "workers": 3
+  },
+  "stage": "structural census only",
+  "uncommitted": true,
+  "verification": {
+    "aggregate_replay_identical": true,
+    "day1_only_passed": 62,
+    "day1_only_skipped": 4,
+    "tests_passed": 66
+  },
+  "wp02_files_sha256": {
+    "pyproject.toml": "52716a0d06c430176d97458a64db575c85c3b3f1b3c5703d1c2c26f40430676c",
+    "requirements-day1.txt": "9f76a25755ca8d04904ca13609c9f1bfe56a64737eb4158edb770cc3c4b71a53",
+    "requirements-wp02.txt": "6677306cbb2a11a257bb1b648dfc5c944e3901c30a1d6051491de9aedef1a8d1",
+    "src/primrep/census.py": "e1ffe6ae1978eaf59d9efca53089dc658554d96caa37fe84e6fc93cbaf7b62d9",
+    "src/primrep/data/assembly.py": "3fd2375e990d87c2f081dd3ad4fb2fab73a813d1e49aa9b7d14ee4769797c588",
+    "src/primrep/data/diagnostics.py": "4c40ce31e8e532359a556bb07f08b4f5ae523819802e3c15606c88e357e0e013",
+    "src/primrep/wp02.py": "509b59cf25b27e07099f986b734a1583ef57db6b704bf1d2380f1f2058091316",
+    "tests/test_census.py": "1090dea9d0c679b667d6b3fbdacff0670d8b6945a3f5dd4f36dbc1301b2b59ac",
+    "tests/test_wp02.py": "7b6c058ab2cd8661a3409a3eb8182ae3dc7dd42c9ff3744aa2f3207877f34943"
+  }
+}

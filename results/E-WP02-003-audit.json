@@ -1,0 +1,432 @@
+{
+  "ambiguous": 49,
+  "assessor": "Codex visual self-check",
+  "dataset": "274a5716916ead649adc2fee021f9af77cc6603394af165becc96c8570c463b8",
+  "depth": {
+    "1": 172,
+    "2": 230,
+    "3": 15
+  },
+  "details": "59bcb90c238c3c7187671b9748c9a69822a2950ba21fd2ef2427f1ae61c4bf05",
+  "experiment": "E-WP02-003",
+  "flattened": {
+    "ambiguous": 221,
+    "correct": 399,
+    "equal": 113,
+    "evaluable": 49,
+    "mean": 0.5609090769777242,
+    "relations": {
+      "arm_horizontal_bar before arm_near_vertical_bar": {
+        "correct": 5,
+        "violations": 1
+      },
+      "arm_horizontal_bar before arm_writing_table": {
+        "violations": 1
+      },
+      "arm_near_vertical_bar before arm_writing_table": {
+        "correct": 1,
+        "violations": 1
+      },
+      "back_frame_horizontal_bar before arm_horizontal_bar": {
+        "correct": 1
+      },
+      "back_frame_horizontal_bar before arm_near_vertical_bar": {
+        "correct": 1
+      },
+      "back_frame_vertical_bar before arm_horizontal_bar": {
+        "correct": 3
+      },
+      "back_frame_vertical_bar before arm_near_vertical_bar": {
+        "correct": 1
+      },
+      "back_frame_vertical_bar before back_frame_horizontal_bar": {
+        "correct": 1,
+        "violations": 1
+      },
+      "back_frame_vertical_bar before back_surface_horizontal_bar": {
+        "correct": 1
+      },
+      "back_single_surface before arm_horizontal_bar": {
+        "correct": 4
+      },
+      "back_single_surface before arm_near_vertical_bar": {
+        "correct": 5
+      },
+      "back_single_surface before arm_writing_table": {
+        "correct": 1
+      },
+      "back_single_surface before back_frame_horizontal_bar": {
+        "correct": 1
+      },
+      "back_surface before arm_horizontal_bar": {
+        "correct": 3
+      },
+      "back_surface before arm_near_vertical_bar": {
+        "correct": 1
+      },
+      "back_surface before back_frame_horizontal_bar": {
+        "violations": 1
+      },
+      "back_surface before back_frame_vertical_bar": {
+        "correct": 1
+      },
+      "back_surface before back_single_surface": {
+        "violations": 2
+      },
+      "back_surface before back_surface_vertical_bar": {
+        "correct": 1
+      },
+      "back_surface_vertical_bar before back_frame_horizontal_bar": {
+        "correct": 18,
+        "violations": 5
+      },
+      "back_surface_vertical_bar before back_frame_vertical_bar": {
+        "violations": 4
+      },
+      "bar_stretcher before back_frame_horizontal_bar": {
+        "correct": 1
+      },
+      "bar_stretcher before back_surface_vertical_bar": {
+        "correct": 2
+      },
+      "chair_arm before back_single_surface": {
+        "violations": 2
+      },
+      "chair_arm before back_surface": {
+        "violations": 8
+      },
+      "chair_arm before foot": {
+        "violations": 12
+      },
+      "chair_arm before leg": {
+        "violations": 13
+      },
+      "chair_arm before seat_surface": {
+        "violations": 24
+      },
+      "chair_back before arm_horizontal_bar": {
+        "correct": 1
+      },
+      "chair_back before arm_near_vertical_bar": {
+        "correct": 1
+      },
+      "chair_back before bar_stretcher": {
+        "violations": 2
+      },
+      "chair_back before chair_arm": {
+        "correct": 7
+      },
+      "chair_back before foot": {
+        "violations": 4
+      },
+      "chair_back before leg": {
+        "violations": 38
+      },
+      "chair_back before runner": {
+        "violations": 3
+      },
+      "chair_back before seat_frame_bar": {
+        "violations": 1
+      },
+      "chair_back before seat_surface": {
+        "violations": 13
+      },
+      "chair_base before back_surface_vertical_bar": {
+        "correct": 2
+      },
+      "chair_base before chair_seat": {
+        "correct": 1
+      },
+      "chair_seat before arm_horizontal_bar": {
+        "correct": 5
+      },
+      "chair_seat before arm_near_vertical_bar": {
+        "correct": 4
+      },
+      "chair_seat before arm_writing_table": {
+        "correct": 1
+      },
+      "chair_seat before back_frame_horizontal_bar": {
+        "correct": 7,
+        "violations": 1
+      },
+      "chair_seat before back_frame_vertical_bar": {
+        "correct": 3
+      },
+      "chair_seat before back_single_surface": {
+        "correct": 4
+      },
+      "chair_seat before back_surface": {
+        "correct": 4
+      },
+      "chair_seat before back_surface_horizontal_bar": {
+        "correct": 1
+      },
+      "chair_seat before back_surface_vertical_bar": {
+        "correct": 24,
+        "violations": 2
+      },
+      "chair_seat before bar_stretcher": {
+        "violations": 3
+      },
+      "chair_seat before central_support": {
+        "violations": 1
+      },
+      "chair_seat before chair_back": {
+        "correct": 13
+      },
+      "chair_seat before leg": {
+        "violations": 51
+      },
+      "chair_seat before pedestal": {
+        "violations": 1
+      },
+      "chair_seat before runner": {
+        "violations": 2
+      },
+      "chair_seat before seat_surface": {
+        "violations": 1
+      },
+      "foot before back_frame_horizontal_bar": {
+        "correct": 2
+      },
+      "foot before back_surface": {
+        "correct": 8
+      },
+      "foot before seat_surface": {
+        "correct": 16
+      },
+      "leg before arm_horizontal_bar": {
+        "correct": 11
+      },
+      "leg before arm_near_vertical_bar": {
+        "correct": 11
+      },
+      "leg before back_frame_horizontal_bar": {
+        "correct": 22
+      },
+      "leg before back_frame_vertical_bar": {
+        "correct": 7
+      },
+      "leg before back_single_surface": {
+        "correct": 14
+      },
+      "leg before back_surface": {
+        "correct": 7
+      },
+      "leg before back_surface_horizontal_bar": {
+        "correct": 2
+      },
+      "leg before back_surface_vertical_bar": {
+        "correct": 48
+      },
+      "leg before bar_stretcher": {
+        "correct": 3,
+        "violations": 1
+      },
+      "leg before runner": {
+        "correct": 3
+      },
+      "leg before seat_frame_bar": {
+        "correct": 10
+      },
+      "leg before seat_single_surface": {
+        "correct": 5
+      },
+      "leg before seat_surface": {
+        "correct": 34
+      },
+      "pedestal before central_support": {
+        "correct": 1
+      },
+      "runner before arm_horizontal_bar": {
+        "correct": 1
+      },
+      "runner before arm_near_vertical_bar": {
+        "correct": 2
+      },
+      "runner before arm_writing_table": {
+        "correct": 1
+      },
+      "runner before back_single_surface": {
+        "correct": 1
+      },
+      "runner before bar_stretcher": {
+        "correct": 1
+      },
+      "runner before seat_frame_bar": {
+        "correct": 1
+      },
+      "runner before seat_surface": {
+        "correct": 2
+      },
+      "seat_frame_bar before arm_horizontal_bar": {
+        "correct": 3
+      },
+      "seat_frame_bar before arm_near_vertical_bar": {
+        "correct": 3
+      },
+      "seat_frame_bar before back_frame_horizontal_bar": {
+        "correct": 3
+      },
+      "seat_frame_bar before back_frame_vertical_bar": {
+        "correct": 3
+      },
+      "seat_single_surface before arm_horizontal_bar": {
+        "correct": 1
+      },
+      "seat_single_surface before arm_near_vertical_bar": {
+        "correct": 1
+      },
+      "seat_single_surface before back_single_surface": {
+        "correct": 2
+      },
+      "seat_single_surface before back_surface": {
+        "correct": 1
+      },
+      "seat_surface before arm_horizontal_bar": {
+        "correct": 4
+      },
+      "seat_surface before arm_near_vertical_bar": {
+        "correct": 2
+      },
+      "seat_surface before back_frame_horizontal_bar": {
+        "correct": 5
+      },
+      "seat_surface before back_frame_vertical_bar": {
+        "correct": 2
+      },
+      "seat_surface before back_single_surface": {
+        "correct": 7
+      },
+      "seat_surface before back_surface": {
+        "correct": 15
+      },
+      "seat_surface before seat_frame_bar": {
+        "correct": 4
+      }
+    },
+    "violations": 199,
+    "with_violations": 44
+  },
+  "labels": "f7dd988d765010d2c66ad3704bd9cbf71a5e5c981d0219e8d3261dc7edebc999",
+  "leaf_counts": {
+    "10": 6,
+    "11": 5,
+    "12": 3,
+    "13": 4,
+    "15": 2,
+    "16": 3,
+    "3": 2,
+    "4": 1,
+    "5": 1,
+    "6": 11,
+    "7": 4,
+    "8": 3,
+    "9": 5
+  },
+  "packet": "389f4a3755e3676a4cdd65ffad951c1ac4a5e66366da86462adfe1ac95d0ae8a",
+  "programs": 50,
+  "rank_table": "848eadd497355d416113442528bd858cda81058d4160f681c0db0fc48f20a506",
+  "siblings": {
+    "ambiguous": 71,
+    "correct": 218,
+    "eligible": true,
+    "equal": 110,
+    "evaluable": 49,
+    "mean": 0.9049673115999647,
+    "relations": {
+      "arm_horizontal_bar before arm_near_vertical_bar": {
+        "correct": 5
+      },
+      "arm_near_vertical_bar before arm_writing_table": {
+        "correct": 1
+      },
+      "back_frame_vertical_bar before back_frame_horizontal_bar": {
+        "correct": 1,
+        "violations": 1
+      },
+      "back_frame_vertical_bar before back_surface_horizontal_bar": {
+        "correct": 1
+      },
+      "back_single_surface before back_frame_horizontal_bar": {
+        "correct": 1
+      },
+      "back_surface before back_frame_horizontal_bar": {
+        "violations": 1
+      },
+      "back_surface before back_frame_vertical_bar": {
+        "correct": 1
+      },
+      "back_surface before back_single_surface": {
+        "violations": 2
+      },
+      "back_surface before back_surface_vertical_bar": {
+        "correct": 1
+      },
+      "back_surface_vertical_bar before back_frame_horizontal_bar": {
+        "correct": 18,
+        "violations": 5
+      },
+      "back_surface_vertical_bar before back_frame_vertical_bar": {
+        "violations": 4
+      },
+      "chair_arm before runner": {
+        "violations": 2
+      },
+      "chair_arm before seat_surface": {
+        "violations": 5
+      },
+      "chair_back before chair_arm": {
+        "correct": 21
+      },
+      "chair_back before runner": {
+        "violations": 1
+      },
+      "chair_back before seat_surface": {
+        "violations": 4
+      },
+      "chair_base before chair_arm": {
+        "correct": 16
+      },
+      "chair_base before chair_back": {
+        "correct": 42
+      },
+      "chair_base before chair_seat": {
+        "correct": 41
+      },
+      "chair_seat before chair_arm": {
+        "correct": 15
+      },
+      "chair_seat before chair_back": {
+        "correct": 42,
+        "violations": 1
+      },
+      "chair_seat before seat_surface": {
+        "violations": 2
+      },
+      "leg before bar_stretcher": {
+        "correct": 2,
+        "violations": 1
+      },
+      "leg before runner": {
+        "correct": 3
+      },
+      "pedestal before central_support": {
+        "correct": 1
+      },
+      "runner before seat_surface": {
+        "correct": 1
+      },
+      "seat_surface before back_surface": {
+        "correct": 1
+      },
+      "seat_surface before seat_frame_bar": {
+        "correct": 4
+      }
+    },
+    "violations": 29,
+    "with_violations": 13
+  },
+  "targets": 417
+}

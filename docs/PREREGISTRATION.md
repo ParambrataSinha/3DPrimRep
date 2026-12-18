@@ -16,6 +16,26 @@ Define the shape population, exclusions and grouping of duplicates before assign
 
 Preserve shape and group IDs through graph caches, transforms and generated records. Rebuild incompatible caches when pool membership changes. Do not reuse a full-training graph for a reduced pool if it exposes extra examples. Protect held-out observations even when the same researcher performs every role.
 
+### Structural census
+
+[Batch C](DECISIONS.md#batch-c) permits inventory, execution, provenance, fixed validity checks, exact duplicate linkage, leaf histograms, depth and symmetry counts and costs for all categories and partitions. Upstream validation is reserved as final held-out evaluation. Group identical source IDs, byte-identical programs and exact order-independent canonical box multisets with multiplicity. Quarantine matching training members across the held-out boundary. Never reassign held-out members. Keep train-side groups intact. Assign the lowest tenth of the SHA-256 range to internal validation using the seed `3dprimrep-sprint0-split-v1`, category and stable group ID, the remainder to training. Report unlisted or missing inputs separately. Reconcile hashes after any approved frame changes before freezing.
+
+Use the maximum eligible leaf count per category across partitions as proposed capacity, with explicit disclosure of this structural exception. D004 covers any exceptional cap. Only internal training chairs may inform tolerance design, preprocessing and comparative diagnostics. Never inspect transfer scores, semantic audits or comparative key statistics before the permitted stage. No generator metrics or prediction rankings are part of this census.
+
+### Declaration audit
+
+After eligibility and split review, select 50 chair training groups by deterministic hash with separate seed `3dprimrep-sprint0-audit-v1`. Exclude development groups including 173 and the 32 parity fixtures. No replacement for ambiguous examples. Present anonymised geometry with shuffled IDs and several views. Hide source order, semantic ranks and runtime position until recognisable type or ambiguity is recorded. Evaluate distinct-rank sibling pairs at their own hierarchical node, without scoring symmetry-generated repeats. Report coverage, violations, ambiguity, relation-specific evidence, hierarchy depths and leaf counts. Average the fraction correct across evaluable programs equally. Require 40 or more evaluable programs, at least 90% mean consistency and no unresolved reconstruction error. Drop the candidate if evidence is inadequate. Audit flattened order separately as a proxy. No guarantee of semantic identity follows.
+
+#### WP02 dataset lock and W15 execution
+
+2026-12-18 UTC · [E-WP02-002](RESULTS.md#batch-d) dataset SHA-256 `274a5716916ead649adc2fee021f9af77cc6603394af165becc96c8570c463b8`, partition SHA-256 `927612600c30d8c7ee995616c8cd7016293016d9b6e9d4616c0dffd5316cb343`. This records eligibility and grouping only. Neither prediction nor selector is frozen.
+
+Before W15 sampling or viewing rank values, hash [seed, group ID] using the census digest convention, take the 50 lowest remaining hashes and choose one member per group by minimum hash of [seed, group ID, category/shape]. Shuffle nodes within each case by hashing their opaque IDs. Highlight the original instance or subtree in two projections of its full chair. Omit generated copies and their descendants from scoring. Show depth and whether the target is a subtree. Keep the source key separate.
+
+Use the pinned chair vocabulary alphabetically, with no ranks visible during assessment. Identify the visible function at the highlighted level. Use chair-level labels for whole components, specific labels for recognisable subparts, and ambiguity for indeterminate or mixed functions. Record all labels and seal their digest before rank lookup. For scoring use the pinned json_parse.py getSemOrder convention (last path component, last occurrence wins, integer ranks). Exclude ambiguous and equal-rank pairs. Pool eligible sibling pairs within each program, then average evaluable program fractions equally. Report the same comparison over original leaf declarations in depth-first order as a separate descriptive proxy. No changes to the primary gate. This solo visual assessment is a self-check.
+
+2026-12-18 19:25:42 UTC · W15 visual labels sealed before scoring, packet SHA-256 `389f4a3755e3676a4cdd65ffad951c1ac4a5e66366da86462adfe1ac95d0ae8a`, labels SHA-256 `f7dd988d765010d2c66ad3704bd9cbf71a5e5c981d0219e8d3261dc7edebc999`. No post-score label edits. See [E-WP02-003](RESULTS.md#declaration-audit). This evidence seal is separate from F01 and F02.
+
 ## Data-only selector
 
 For each eligible rule, collect its P1 distortion and tie summaries, P2 Gaussian and empirical measurements, P3 value and validity flags from the same permitted pool. The output is a recommended ordering plus an auditable ranking or an explicit unresolved result under the approved fallback. Differentiate a predictor's own ranking from the combined recommendation.

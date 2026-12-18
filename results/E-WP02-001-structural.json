@@ -1,0 +1,374 @@
+{
+  "experiment": "E-WP02-001",
+  "stage": "structural only, no final eligibility or cap",
+  "inputs": {
+    "upstream": "cc22bd84afb65e8e37c7d14bebd9a4a629b5d943",
+    "inventory": "ecbf3ae6c45d9cc91b08ddf10dd45224843bae42f8ea69a8f18a7020a9af5eac",
+    "python": "3.13.5",
+    "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "faiss": "1.16.1",
+    "default_dtype": "torch.float32",
+    "code": {
+      "wp02.py": "509b59cf25b27e07099f986b734a1583ef57db6b704bf1d2380f1f2058091316",
+      "assembly.py": "3fd2375e990d87c2f081dd3ad4fb2fab73a813d1e49aa9b7d14ee4769797c588",
+      "diagnostics.py": "4c40ce31e8e532359a556bb07f08b4f5ae523819802e3c15606c88e357e0e013"
+    }
+  },
+  "split_seed": "3dprimrep-sprint0-split-v1",
+  "raw_dtypes": [
+    "torch.float32"
+  ],
+  "manifest_sha256": "9561428ffc70d0fd9f734f6a362db274a92042ff1f23d1125e1c57c9777dffeb",
+  "controls_reproduced": 33,
+  "compressed_record_bytes": 23104907,
+  "leaf_instances": 108834,
+  "input_rows": 11922,
+  "categories": {
+    "chair": {
+      "source": {
+        "held": 496,
+        "train": 3339
+      },
+      "statuses": {
+        "measured": 3835
+      },
+      "emitted": 36991,
+      "leaf_histogram": {
+        "3": 117,
+        "4": 100,
+        "5": 129,
+        "6": 800,
+        "7": 209,
+        "8": 319,
+        "9": 346,
+        "10": 366,
+        "11": 360,
+        "12": 306,
+        "13": 155,
+        "14": 153,
+        "15": 155,
+        "16": 132,
+        "17": 51,
+        "18": 28,
+        "19": 27,
+        "20": 20,
+        "21": 11,
+        "22": 11,
+        "23": 15,
+        "24": 11,
+        "25": 2,
+        "26": 2,
+        "27": 3,
+        "28": 2,
+        "29": 2,
+        "31": 1,
+        "35": 1,
+        "51": 1
+      },
+      "leaf_stats": {
+        "min": 3.0,
+        "median": 9.0,
+        "p95": 16.0,
+        "p99": 23.0,
+        "max": 51.0
+      },
+      "above_12": 783,
+      "depth_histogram": {
+        "1": 225,
+        "2": 3012,
+        "3": 598
+      },
+      "reflect_chains": 9622,
+      "translate_chains": 2917,
+      "shapes_with_reflection": 3459,
+      "shapes_with_translation": 747,
+      "exact_programs": 3750,
+      "raw_geometries": 3747,
+      "groups": 3747,
+      "repeated_groups": 10,
+      "group_size_histogram": {
+        "1": 3737,
+        "2": 4,
+        "3": 2,
+        "9": 1,
+        "23": 1,
+        "24": 1,
+        "28": 1
+      },
+      "proposed_partitions": {
+        "held": {
+          "shapes": 496,
+          "leaf_max": 24,
+          "leaves": 4610
+        },
+        "training": {
+          "shapes": 3038,
+          "leaf_max": 51,
+          "leaves": 29355
+        },
+        "validation": {
+          "shapes": 301,
+          "leaf_max": 27,
+          "leaves": 3026
+        }
+      }
+    },
+    "table": {
+      "source": {
+        "held": 774,
+        "train": 5762
+      },
+      "statuses": {
+        "measured": 6536
+      },
+      "emitted": 55278,
+      "leaf_histogram": {
+        "3": 219,
+        "4": 292,
+        "5": 1373,
+        "6": 733,
+        "7": 514,
+        "8": 405,
+        "9": 1007,
+        "10": 405,
+        "11": 451,
+        "12": 250,
+        "13": 259,
+        "14": 151,
+        "15": 118,
+        "16": 70,
+        "17": 79,
+        "18": 42,
+        "19": 36,
+        "20": 25,
+        "21": 50,
+        "22": 17,
+        "23": 7,
+        "24": 3,
+        "25": 3,
+        "26": 4,
+        "27": 2,
+        "28": 4,
+        "29": 1,
+        "31": 1,
+        "32": 3,
+        "33": 2,
+        "34": 1,
+        "35": 1,
+        "36": 2,
+        "37": 1,
+        "38": 1,
+        "45": 2,
+        "47": 2
+      },
+      "leaf_stats": {
+        "min": 3.0,
+        "median": 8.0,
+        "p95": 16.0,
+        "p99": 21.0,
+        "max": 47.0
+      },
+      "above_12": 887,
+      "depth_histogram": {
+        "1": 15,
+        "2": 4141,
+        "3": 2380
+      },
+      "reflect_chains": 18546,
+      "translate_chains": 2197,
+      "shapes_with_reflection": 5523,
+      "shapes_with_translation": 497,
+      "exact_programs": 6389,
+      "raw_geometries": 6380,
+      "groups": 6380,
+      "repeated_groups": 26,
+      "group_size_histogram": {
+        "1": 6354,
+        "2": 13,
+        "3": 3,
+        "4": 2,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "18": 1,
+        "20": 1,
+        "27": 1,
+        "28": 2
+      },
+      "proposed_partitions": {
+        "held": {
+          "shapes": 774,
+          "leaf_max": 23,
+          "leaves": 5617
+        },
+        "training": {
+          "shapes": 5151,
+          "leaf_max": 47,
+          "leaves": 44267
+        },
+        "validation": {
+          "shapes": 611,
+          "leaf_max": 34,
+          "leaves": 5394
+        }
+      }
+    },
+    "storage": {
+      "source": {
+        "held": 116,
+        "train": 1435
+      },
+      "statuses": {
+        "measured": 1551
+      },
+      "emitted": 16565,
+      "leaf_histogram": {
+        "3": 22,
+        "4": 42,
+        "5": 78,
+        "6": 106,
+        "7": 109,
+        "8": 123,
+        "9": 163,
+        "10": 150,
+        "11": 159,
+        "12": 121,
+        "13": 120,
+        "14": 112,
+        "15": 68,
+        "16": 76,
+        "17": 29,
+        "18": 23,
+        "19": 11,
+        "20": 8,
+        "21": 6,
+        "22": 1,
+        "23": 4,
+        "24": 13,
+        "25": 1,
+        "26": 1,
+        "27": 1,
+        "28": 1,
+        "29": 1,
+        "30": 1,
+        "33": 1
+      },
+      "leaf_stats": {
+        "min": 3.0,
+        "median": 10.0,
+        "p95": 17.0,
+        "p99": 24.0,
+        "max": 33.0
+      },
+      "above_12": 478,
+      "depth_histogram": {
+        "1": 436,
+        "2": 836,
+        "3": 279
+      },
+      "reflect_chains": 3669,
+      "translate_chains": 1451,
+      "shapes_with_reflection": 1334,
+      "shapes_with_translation": 451,
+      "exact_programs": 1518,
+      "raw_geometries": 1517,
+      "groups": 1517,
+      "repeated_groups": 11,
+      "group_size_histogram": {
+        "1": 1506,
+        "2": 5,
+        "3": 3,
+        "4": 1,
+        "11": 2
+      },
+      "proposed_partitions": {
+        "held": {
+          "shapes": 116,
+          "leaf_max": 17,
+          "leaves": 1153
+        },
+        "training": {
+          "shapes": 1288,
+          "leaf_max": 33,
+          "leaves": 13898
+        },
+        "validation": {
+          "shapes": 147,
+          "leaf_max": 25,
+          "leaves": 1514
+        }
+      }
+    }
+  },
+  "chair_training_only": {
+    "pool_sha256": "3adbe2309e2543b562ce8f698ec3b7fd2ac588b5c7386ccd0ffbd94badc27bb8",
+    "shapes": 3038,
+    "leaves": 29355,
+    "upper_inclusive": [
+      1e-08,
+      1e-06,
+      0.0001,
+      0.01
+    ],
+    "leaf_bands": [
+      24324,
+      5031,
+      0,
+      0,
+      0
+    ],
+    "shapes_touching_band": [
+      3033,
+      1267,
+      0,
+      0,
+      0
+    ],
+    "diagnostics": {
+      "determinant": {
+        "min": 0.9999996053769064,
+        "median": 1.0,
+        "p95": 1.0000000552730868,
+        "p99": 1.0000001267550458,
+        "max": 1.0000003875400953
+      },
+      "det_error": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 9.428575884484704e-08,
+        "p99": 1.374036669599121e-07,
+        "max": 3.946230936469064e-07
+      },
+      "orth": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 1.4768351152108182e-07,
+        "p99": 2.1358622793627075e-07,
+        "max": 6.653435842006213e-07
+      },
+      "axis": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 5.55481118880152e-08,
+        "p99": 8.326705591921158e-08,
+        "max": 3.230440287493863e-07
+      },
+      "frame_change": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 7.384175424829285e-08,
+        "p99": 1.0679311800108676e-07,
+        "max": 3.3267184274742964e-07
+      },
+      "corner_change": {
+        "min": 0.0,
+        "median": 0.0,
+        "p95": 2.3023337198163916e-08,
+        "p99": 4.0491271444320766e-08,
+        "max": 1.2729518244825299e-07
+      }
+    }
+  }
+}

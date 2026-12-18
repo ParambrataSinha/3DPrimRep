@@ -7,7 +7,7 @@ One researcher owns this sprint. The later three-person team is outside this sch
 | Work package | Days | Hardware | State | Required evidence |
 |---|---|---|---|---|
 | [WP01](#wp01) | 1–3 | CPU | COMPLETE · Day 1 | Hand-checkable fixtures and predictor validation |
-| [WP02](#wp02) | 1–5 | CPU | UNSTARTED | Extraction census, provenance checks and declaration verdict |
+| [WP02](#wp02) | 1–5 | CPU | COMPLETE · Day 1 | Extraction census, provenance checks and declaration verdict |
 | [WP03](#wp03) | 4–7 | CPU, optional GPU acceleration | UNSTARTED | Validated shared neighbour graph and predictor inputs |
 | [WP04](#wp04) | 5–10 | GPU plus CPU evaluation as needed | UNSTARTED | Complete timing, controls and two uncertainty estimates |
 | [WP05](#wp05) | 8–14 | GPU plus CPU analysis | UNSTARTED | Chairs pilot, scaling figure and decision memo |
@@ -29,10 +29,10 @@ Requires the [mathematical conventions](TECHNICAL_SPEC.md#flow-and-predictors). 
 
 Start alongside WP01 from the pinned release. D002–D004, D006, D008 and D013 govern encoding, eligibility and evidence use. D018 applies to sharing.
 
-- [ ] Inventory chairs, tables and storage. Reconcile programs attempted, parsing failures, execution failures, invalid outputs, retained shapes and exclusions by category.
-- [ ] Extract world-space leaves with lineage. Produce the full leaf-count histogram before any cap, record K and report key ties.
-- [ ] Check declaration semantics independently. Record sample, evidence and inclusion or rejection of this candidate.
-- [ ] Accept the dataset when T04–T10 pass for applicable cases, counts reconcile and the same retained geometry is available to every arm. A rejected declaration arm does not invalidate other arms.
+- [x] Inventory and reconcile all three categories. Extract uncapped leaves with lineage, validate parity and record structural histograms, provisional groups and internal chair training diagnostics in [E-WP02-001](RESULTS.md#structural-census).
+- [x] Verify reconstruction, eligibility, duplicate groups and partitions. Record exclusions, K and approved exact ties in [E-WP02-002](RESULTS.md#batch-d).
+- [x] [E-WP02-003](RESULTS.md#declaration-audit) narrowly passes the blinded sibling gate. Declaration is eligible. Flattened order is a weak proxy. Pilot choice awaits D001.
+- [x] Accept shared unpadded geometry and partitions for WP03. Applicable T04–T10 checks passed. D006 model treatment and D008 real near ties remain open.
 
 ### WP03
 

@@ -1,6 +1,6 @@
 # Sprint 0 results
 
-**Day 1 · synthetic checks only.** No pilot ranking, model timing, generative quality, retrieval recall or uncertainty has been measured. Fixture expectations and published numbers are kept outside this ledger.
+**Day 1 · synthetic checks, canonical dataset and declaration audit.** No pilot ranking, model timing, generative quality, retrieval recall or uncertainty has been measured. Fixture expectations and published numbers are kept outside this ledger.
 
 ## Experiment index
 
@@ -11,7 +11,9 @@ Use `E-WPnn-xxx` with a permanent three-digit sequence per [work package](SPRINT
 | [E-WP01-001](#day-1) | Analytic reference and synthetic geometry | Batch A passed |
 | [E-WP01-002](#batch-b) | Scalar order, ties, distortion and slot consistency | Batch B passed · empirical P2 remains outside this batch |
 | [E-WP01-003](#d009-b) | Held-out empirical P2 and sign-group support | D009-B passed · T03 complete for synthetic scope |
-| E-WP02-001 | Census, lineage, canonicalisation and declaration audit | UNSTARTED |
+| [E-WP02-001](#structural-census) | Census and lineage | Complete · follow-up E-WP02-002 and E-WP02-003 |
+| [E-WP02-002](#batch-d) | Batch D geometry, partitions and capacity | Complete · verified on same host |
+| [E-WP02-003](#declaration-audit) | W15 blinded chair declaration audit | Primary gate passed · flattened proxy weak |
 | E-WP03-001 | Retrieval validation, distortion, VIV and slot consistency | UNSTARTED |
 | E-WP04-001 | End-to-end timing and memory | UNSTARTED |
 | E-WP04-002 | Padding control | UNSTARTED |
@@ -161,6 +163,74 @@ Spatial empirical SE was below 4e-10 at every time. Spatial Gaussian and empiric
 | A02 · isolated replay | 18:48:08 | 8.370 | 0.592 | 0.546 + 0.043 | 105,627,648 |
 
 **Self-check.** All 57 tests passed in both environments, including E1–E20 and the conditional error check. No failures or deviations. The measurement JSON was byte-identical. WP01 synthetic acceptance is complete. Cross-host reproduction, independent review, training variation and held-out generative quality remain untested. See [handoff](HANDOFF.md#artifact-inventory). D009-C and D012 remain pending.
+
+### Structural census
+
+**E-WP02-001 · 2026-12-18 UTC / 19 December IST · structural stage complete.** [Batch C](DECISIONS.md#batch-c) tests whether the pinned hierarchy can be traced without changing emitted cuboids. No F01 or F02. Canonicalisation, final eligibility, scoring the declaration audit and key comparisons remain unstarted.
+
+**Reproduction.** Uncommitted WP02 files over `1dbe6ae62229e537af78408ddab9ac6681015c48`. The [run manifest](../results/E-WP02-001-manifest.json) records source and output hashes, settings and packages. The [aggregate](../results/E-WP02-001-structural.json) includes full histograms, partition maxima, depth and symmetry counts, pool and input hashes. [CPU commands](../README.md#replay-the-wp02-structural-census) use ShapeAssembly `cc22bd84afb65e8e37c7d14bebd9a4a629b5d943`, macOS 27.3 arm64, Apple M4 (10 CPUs, 16 GiB), Python 3.13.5, torch 2.15.0, faiss-cpu 1.16.1 and NumPy 2.5.5. Native float32 geometry, float64 diagnostics.
+
+**Attempts.** A01 stopped at import with conflicting OpenMP runtimes. Selected the torch library directory for this process. A02 stopped in preflight on the upstream removed NumPy float alias. Restored its original Python float meaning only in the loaded executor for both traces and controls. Kept the partial header and inventory separate. No upstream file edits. A03 passed preflight in a new root. With three single-thread workers the run command reached its final record in 25.90 s including inventory, excluding separate parity and aggregation. Peak RSS, CPU-seconds, failed-attempt and separate stage timings unavailable because they were not instrumented. Zero GPU-hours. No training, evaluation or model-based uncertainty applies to an exhaustive count.
+
+**Measured · W01–W12, W17.** The upstream lists and files agreed ID by ID. No missing or unlisted inputs, parse, execution or diagnostic failures, invalid or negative frames, or exclusions. Every source was measured. No automatic frame correction, truncation, deduplication or final acceptance.
+
+| Category | Programs | Leaves | Median | p95 | p99 | Maximum | Programs above 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Chairs | 3,835 | 36,991 | 9 | 16 | 23 | 51 | 783 |
+| Tables | 6,536 | 55,278 | 8 | 16 | 21 | 47 | 887 |
+| Storage | 1,551 | 16,565 | 10 | 17 | 24 | 33 | 478 |
+
+All 33 controls matched the native cuboids exactly in traversal order. Production reproduced all trace hashes. Chair 173 emitted six leaves, with executor indices [2,4,3,5,0,1] in declaration order. All 108,834 instance IDs were unique and every declaration view was a permutation. This checks mechanics only. No semantic conclusion follows.
+
+**Measured · W13–W14.** [Provisional exact groups](TECHNICAL_SPEC.md#raw-census-interface) remained intact. No boundary quarantine. The last column is the original upstream validation split. Controls use upstream training only. Of the 33 development examples, 32 map to internal training and one to internal validation. Their only parity use was fixed structural checking. Exclude development groups from W15.
+
+| Category | Groups | Groups with repeats | Internal training | Internal validation | Final held-out |
+|---|---:|---:|---:|---:|---:|
+| Chairs | 3,747 | 10 | 3,038 | 301 | 496 |
+| Tables | 6,380 | 26 | 5,151 | 611 | 774 |
+| Storage | 1,517 | 11 | 1,288 | 147 | 116 |
+
+**Measured · internal training chairs only.** Of 29,355 leaves in 3,038 programs, 24,324 had Gram Frobenius error at most 1e-8. The other 5,031 came from 1,267 programs and fell in (1e-8, 1e-6]. Larger bands were empty. The maximum was 6.65344e-7. Maximum absolute determinant error was 3.94623e-7 and maximum axis norm error 3.23044e-7. A hypothetical nearest rotation moved a frame by at most 3.32672e-7 in Frobenius norm and a corresponding corner by at most 1.27295e-7 of the longest side. These measurements inform [D002 review](DECISIONS.md#census-review) only.
+
+**Derived · D004.** 2,148 of 11,922 programs exceed 12 leaves. Across chairs the empty fraction at 51 slots is 1 − 36,991 / (3,835 × 51) = 81.09%. A hypothetical 32-slot limit with whole-shape exclusion would omit two training chairs and leave 69.91% empty slots. At 24 the corresponding counts are 13 training and one internal validation omission with 60.11% empty slots. These are arithmetic scenarios from the histogram, with no model timing or masking assumptions.
+
+**Recovery · W16.** Restart reached the last record in 3.70 s, reused 11,922 and wrote zero. Rebuilding the provisional manifest and summary matched saved bytes. The expanded suite passed 66 tests here and in an isolated source copy on the same host using the same environment and records. Day 1 alone passed 62 with four upstream checks skipped. This was a self-check. A second machine and a second independent full extraction remain untested. See [inventory](HANDOFF.md#artifact-inventory). Await D002/D004 review before final grouping, freeze and W15.
+
+### Batch D
+
+**E-WP02-002 · A01 · 2026-12-18 UTC.** [Batch D](DECISIONS.md#batch-d) applied to E-WP02-001 A03 without re-execution. All 11,922 shapes and 108,834 instances passed. 97,745 frames stayed intact and 11,089 received bounded projection. No quarantine, dropped leaves, exclusions or membership changes across 11,644 groups. [Partition and dataset lock](PREREGISTRATION.md#wp02-dataset-lock-and-w15-execution). Capacities are 51 chairs, 47 tables and 33 storage. Same CPU profile, one process, 22.90 s wall, 21.03 s user, 1.80 s system, 156,499,968 bytes maximum RSS. No GPU or statistical sampling.
+
+**Verification.** [Canonical report](../results/E-WP02-002-canonical.json) and [source, package and timing manifest](../results/E-WP02-batch-d-manifest.json) over uncommitted files at base `1dbe6ae62229e537af78408ddab9ac6681015c48`. Internal training chair maximum relative correction was 1.272952e-7 at the corners. Maximum independent two-column reconstruction error was 3.265362e-15 relative to longest side. The projection and encoding budgets were tested separately. Original raw fields and provenance agreed on all 11,922 rereads. Per-category occupancy, all 24 axis choices and idempotence passed. No fitted transforms or predictor comparisons.
+
+| Category | K | Real slots | Empty slots | Empty fraction |
+|---|---:|---:|---:|---:|
+| Chairs | 51 | 36,991 | 158,594 | 81.09% |
+| Tables | 47 | 55,278 | 251,914 | 82.01% |
+| Storage | 33 | 16,565 | 34,618 | 67.64% |
+
+**Measured · T08–T10 within approved scope.** The four approved scalar permutations were independent of enumeration. The inverse recovered all features for each rule and declaration order. Exactly 26,317 adjacent primary gaps were available in the same 3,038 training chairs (29,355 leaves). Count equality before fallback, so an equal run of length m contributes m−1. No real-data near-tie rule is inferred.
+
+| Primary key | Chairs with ≥1 exact tie | Equal adjacent gaps |
+|---|---:|---:|
+| Volume | 2,696 | 10,074 |
+| x | 1,500 | 3,602 |
+| y | 2,598 | 8,703 |
+| z | 2,589 | 7,424 |
+
+The scalar and occupancy check took 3.32 s, 123,863,040 bytes peak RSS. Tests passed 84/84 in the WP02 environment, 80 with four expected upstream skips in Day 1. A separate source copy on this machine passed all 84 tests. A clean rebuild from the same raw census took 23.55 s and reproduced the dataset, partitions and check report byte for byte. No cross-machine claim. No training-seed or sample uncertainty applies to these census counts.
+
+### Declaration audit
+
+**E-WP02-003 · A01 · 2026-12-18 UTC · W15.** [Protocol and packet lock](PREREGISTRATION.md#wp02-dataset-lock-and-w15-execution), [aggregate and per-relation counts](../results/E-WP02-003-audit.json), [replay](../README.md#verify-batch-d-and-the-declaration-audit). Same uncommitted source and CPU profile as E-WP02-002. Codex visually assessed two anonymised views per target before rank lookup. One chair per group, 50 of 50 cases retained, all from internal training outside the 33 development groups. The chairs had 3–16 leaves. At depths 1/2/3 there were 172/230/15 original targets. Of 417 judgements, 49 were marked ambiguous. Generated copies were visible in context and omitted from scoring. The pinned table repeats central_support. The last entry governs as in the parser.
+
+| Comparison | Evaluable programs | Correct | Violations | Ambiguous pairs | Equal ranks | Programs with violations | Mean by program |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Siblings, primary | 49 | 218 | 29 | 71 | 110 | 13 | 90.4967% |
+| Flattened original leaves, descriptive | 49 | 399 | 199 | 221 | 113 | 44 | 56.0909% |
+
+**Gate passed narrowly.** The prescribed equal-program mean exceeds 90% by 0.50 percentage points with 49 evaluable and no unresolved reconstruction errors. The pooled sibling fraction is 218/247 = 88.26%, a different statistic. Base before back held in 42/42 comparisons and seat before back in 42/43. Back surface vertical bars before back frame horizontal bars held in 18/23. Errors include possible confusion over part granularity. The flattened result limits any interpretation of the final leaf sequence as a global semantic ordering. Declaration is eligible for consideration under D003. D001 pilot membership remains pending.
+
+**Limitations and verification.** This is a single blinded AI visual assessment of simplified cuboids, without human adjudication or ground-truth part labels. The margin is small and one case had no scorable pairs. No uncertainty interval for semantic label accuracy was prescribed. Training-seed and held-out evaluation uncertainty do not apply. An independent calculation using rank sequences reproduced both means and per-case counts. Replay reproduced the packet and scoring bytes using the same sealed answers. Neither constitutes an independent rater. Preparing the packet took 1.09 s and scoring took 0.59 s on CPU, excluding visual assessment. No GPU use. Keep original labels and key private per [handoff](HANDOFF.md#artifact-inventory).
 
 ## Comparison record
 

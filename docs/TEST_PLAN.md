@@ -1,6 +1,6 @@
 # Test plan and acceptance criteria
 
-**Day 1** · T01, T02, T04 and T16 passed under [Batch A](RESULTS.md#day-1). [Batch B](RESULTS.md#batch-b) passed T03 ordering, P1 and P3 plus the synthetic scalar-rule portions of T08 and T09. [D009-B](RESULTS.md#d009-b) completed the T03 empirical P2 check. The remaining ordering arms and T05–T07 and T10–T15 are untested. The entries below define expected behaviour. Record executions under an experiment ID in [results](RESULTS.md). Reference the [technical specification](TECHNICAL_SPEC.md) and the applicable version of each [decision](DECISIONS.md).
+**Day 1** · T01, T02, T04 and T16 passed under [Batch A](RESULTS.md#day-1). [Batch B](RESULTS.md#batch-b) passed T03 ordering, P1 and P3 plus the synthetic scalar-rule portions of T08 and T09. [D009-B](RESULTS.md#d009-b) completed the T03 empirical P2 check. [WP02](RESULTS.md#structural-census) covers structural T05–T07 and the provisional split boundary of T12. [Batch D](RESULTS.md#batch-d) passed real reconstruction, scalar permutations and count masks. [W15](RESULTS.md#declaration-audit) passed its primary gate. Unapproved ordering arms, model-specific T10, T11, downstream T12 and T13–T15 remain untested. The entries below define expected behaviour. Record executions under an experiment ID in [results](RESULTS.md). Reference the [technical specification](TECHNICAL_SPEC.md) and the applicable version of each [decision](DECISIONS.md).
 
 ## Reading the checks
 
@@ -92,6 +92,23 @@ Check numeric components at their declared tolerances. Block only the failing or
 | T13 | Dated F01 or F02 snapshot, digest, outcome access log, altered copy and late amendment | Verify exact digest and earlier timestamp. Reject altered or retrospective freezes. Keep amendments separately attributable. | Unverifiable chronology blocks confirmatory status for that claim. |
 | T14 | Uninterrupted short run versus interruption at a saved boundary, plus a truncated export | Restore step, model, optimiser, schedule, random streams, sampler and counters. Check next sample IDs exactly and state/metrics within D014 tolerance. Reject damaged bundle by checksum. | Incomplete restore blocks continuation as the same run. |
 | T15 | Clean checkout or equivalent isolated copy on another CPU/GPU host with verified bundle and relocated roots | Resolve all paths without the original host. Exact hashes for transferred files and exact IDs/indices. Compare numeric fixtures within recorded environment tolerances (D002, D014). Keep hardware costs distinct (D017). | Nonportable inputs block cross-machine reproduction. Hardware drift alone cannot justify pooled timing. |
+
+## WP02 structural checks
+
+Before production use unmodified and instrumented executions on chair 173, synthetic hierarchies and 32 other upstream training chairs by lowest SHA-256 of the parity seed `3dprimrep-parity-v1` and shape ID. Require identical emitted geometry and counts. The production pass uses one traced execution per program. The development runs are separate controls.
+
+- W01 and W17 reconcile source files and split lists with a mutually exclusive status per input. W02 expects six leaves for 173 with declaration permutation of executor indices [2,4,3,5,0,1].
+- W03–W08 check queued versus depth-first indexing, copied subtree lineage, ordered translation and reflection, absence of intermediate containers and deterministic instance IDs. W09 compares the native and traced geometry exactly. W10 retains expansions above 12.
+- W11–W12 record every raw leaf's diagnostic status. Report orthogonality bands at 1e-8, 1e-6, 1e-4 and 1e-2. Never treat band edges as acceptance thresholds. Keep failures and negative frames for review.
+- W13–W14 check duplicate boundaries and prohibit held-out or transfer inputs in training diagnostic summaries. W15 requires the [blinded audit](PREREGISTRATION.md#declaration-audit) after review. W16 verifies resume without duplicate writes and rejection of stale or corrupt records.
+
+[Executor fixtures](../tests/test_wp02.py) check three, thirteen and fifteen leaves, the two levels of chair 173, native equality, invalid frames and restart corruption. [Partition fixtures](../tests/test_census.py) check transitive duplicate linkage, exact signed-axis equivalence, multiplicity, order independence and the diagnostic read boundary. See [E-WP02-001](RESULTS.md#structural-census) for actual scope. W15 is reported separately in [E-WP02-003](RESULTS.md#declaration-audit).
+
+## Batch D checks
+
+Before acceptance verify the [five inclusive limits](DECISIONS.md#census-review), unchanged raw data, proper frames and all 24 equivalent relabellings. Require exact canonical keys and idempotence, independent float64 two-column reconstruction with maximum assigned corner displacement ≤ 1e-9 times longest side, exact source IDs and multiplicities. Exercise invalid and over-limit cases. Block release on any quarantine or changed duplicate group or partition pending review. Reconcile exact capacities and occupancy across splits. Test corrupt and mismatched files. On internal training chairs only verify scalar permutations against shuffled inputs, inverse recovery, exact primary ties before fallback and mask counts. No fitted transforms, real near-tie threshold or predictor evaluation.
+
+[Geometry fixtures](../tests/test_batch_d.py) include exact trace ties, repeated lengths, all axis variants, over-limit and negative frames and corrupt manifests. [Mask checks](../tests/test_verify_d.py) cover one and K real rows, altered sentinels and overflow. [Audit tests](../tests/test_audit.py) cover exclusions, copied subtrees, unequal pair counts, exactly 90%, insufficient coverage and separate flattened results. The [replay commands](../README.md#verify-batch-d-and-the-declaration-audit) check the registered bytes. T10 model noise, loss, controls and generated empty shapes await D006.
 
 ## Execution record
 
