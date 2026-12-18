@@ -1,0 +1,442 @@
+{
+  "experiment": "E-WP01-002",
+  "scope": "Batch B synthetic scalar rules, P1, P3. No real data or empirical P2.",
+  "source": "local main without commits",
+  "manifest_sha256": "71d2697d46907461b2e059d75f5a7eb140a703e6b415355b7ba3a4d568a6352c",
+  "inputs_sha256": {
+    "pyproject.toml": "52716a0d06c430176d97458a64db575c85c3b3f1b3c5703d1c2c26f40430676c",
+    "requirements-day1.txt": "9f76a25755ca8d04904ca13609c9f1bfe56a64737eb4158edb770cc3c4b71a53",
+    "src/primrep/__init__.py": "82e929483211bc4b519774329d7af7cf03f3a117d387a0237f84c2707fea5521",
+    "src/primrep/data/__init__.py": "29422fbb693b672909b15ef1d85ce12c090ed63a6dac61ba106b5b6e25c3629a",
+    "src/primrep/data/scaling.py": "874dc5a57c5e264288c11efbf3d848eb69e778c8398de88a16392ce7508fe42f",
+    "src/primrep/data/synthetic.py": "4f649227051d2b072f9b4b2641c44f794dd1dcb217bfe8782a059c86a3d12ff9",
+    "src/primrep/geometry/__init__.py": "6af6ab48e926d731a7a93fc6a2d2fa94951947acf3bfe90bab7b21b7deaf1943",
+    "src/primrep/geometry/boxes.py": "04c55d44abcef67fd4210c36df1b787dc2819db097a64d2b791b8b786ea36c43",
+    "src/primrep/orderings/__init__.py": "327c9e3bd59b129002ac2296ebe076eaa009b0d5fa5d24ae207dc5cdf440ee01",
+    "src/primrep/predictors/__init__.py": "f3d4c22bcae29873976d61681cca6c11d1bacba8d2e60a5596eedf7f068f1ec1",
+    "src/primrep/predictors/analytic.py": "fe3623eec62418411e0496829271245a3aa8de1785b587d19ed896866af82ac0",
+    "src/primrep/predictors/consistency.py": "ce22b85a2ef003d402cf19ce0a5aa8b96f691fbc2890287a1abc4bbbd51c897e",
+    "src/primrep/predictors/distortion.py": "c775eb1cdda8f488e6de7d92fbe4ed4e03558aa01e253a8f16964b61ab847315",
+    "tests/test_analytic.py": "f5c1c6b20b99c0d9863dcd3723fcf0f16cf1bbe3408dadfa41d24dd1450bd116",
+    "tests/test_batch_b.py": "3f5d6898ebf24699b86bd23b957091669dc8e7174dbade59084f77040ee8fa01",
+    "tests/test_geometry.py": "511a0137f8420687795fcbafadd0ae23de012a900ab87d23b4f4c754c162fe8d",
+    "tests/test_scaling.py": "4c4b3c29d7ad65b9de4d6c445b0a1c9d57e5fbd743c9a2fddbccecebd9f1e5f7"
+  },
+  "python": "3.13.5",
+  "platform": "macOS-27.3-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0",
+    "iniconfig": "2.3.1",
+    "packaging": "26.4",
+    "pluggy": "1.7.0",
+    "pygments": "2.21.0"
+  },
+  "attempts": [
+    {
+      "attempt": "A01",
+      "utc": "2026-12-18T18:37:17.776833+00:00",
+      "exit_code": 0,
+      "wall_s": 1.0823758330006967,
+      "peak_rss_bytes": 110379008,
+      "user_s": 0.7688039999999999,
+      "system_s": 0.07747699999999999,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "attempt": "A02",
+      "utc": "2026-12-18T18:37:36.632949+00:00",
+      "exit_code": 0,
+      "wall_s": 8.739752875000704,
+      "peak_rss_bytes": 109674496,
+      "user_s": 1.354382,
+      "system_s": 0.171695,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "identical_properties_same_host": true,
+  "layout": "For each magnitude, process the positive then negative chair. Columns of exact_near_fractions are exact and near. Null scores have zero total dispersion.",
+  "batch_b_passed": [
+    "test_t03_t09_oracle_and_input_permutations[volume--0.00048828125]",
+    "test_t03_t09_oracle_and_input_permutations[volume-0]",
+    "test_t03_t09_oracle_and_input_permutations[volume-0.00048828125]",
+    "test_t03_t09_oracle_and_input_permutations[x--0.00048828125]",
+    "test_t03_t09_oracle_and_input_permutations[x-0]",
+    "test_t03_t09_oracle_and_input_permutations[x-0.00048828125]",
+    "test_t03_t09_oracle_and_input_permutations[y--0.00048828125]",
+    "test_t03_t09_oracle_and_input_permutations[y-0]",
+    "test_t03_t09_oracle_and_input_permutations[y-0.00048828125]",
+    "test_t03_t09_oracle_and_input_permutations[z--0.00048828125]",
+    "test_t03_t09_oracle_and_input_permutations[z-0]",
+    "test_t03_t09_oracle_and_input_permutations[z-0.00048828125]",
+    "test_t08_secondary_axes_and_identical_instances",
+    "test_t08_rotation_fallback_and_degenerate_extent",
+    "test_t08_exact_near_and_missing_gaps",
+    "test_t08_shape_distance_and_zero_cases",
+    "test_t03_crossing_sweep",
+    "test_t03_p3_two_leg_oracle_and_undefined_blocks",
+    "test_t03_p3_valid_observations_and_padding"
+  ],
+  "sweep": {
+    "magnitude": [
+      0.0078125,
+      0.00390625,
+      0.001953125,
+      0.0009765625,
+      0.00048828125
+    ],
+    "chamfer": [
+      0.020833333333333332,
+      0.010416666666666666,
+      0.005208333333333333,
+      0.0026041666666666665,
+      0.0013020833333333333
+    ],
+    "width_std": 0.8250630261528907,
+    "volume": {
+      "ratios": [
+        96,
+        192,
+        384,
+        768,
+        1536
+      ],
+      "summary": {
+        "valid": 5,
+        "identical": 0,
+        "disagreement": 0,
+        "median": 384,
+        "p95": 1382.3999999999999
+      },
+      "exact_near_fractions": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "occupancy": [
+        10,
+        10,
+        10
+      ],
+      "p3": {
+        "overall": {
+          "within": 10.001111802113169,
+          "total": 49.999999999999986,
+          "score": 0.7999777639577366
+        },
+        "center": {
+          "within": 9.999999999999998,
+          "total": 20,
+          "score": 0.5000000000000001
+        },
+        "lengths": {
+          "within": 0.0011118021131711962,
+          "total": 29.99999999999999,
+          "score": 0.999962939929561
+        },
+        "rotation": {
+          "within": 0,
+          "total": 0,
+          "score": null
+        }
+      }
+    },
+    "x": {
+      "ratios": [
+        2.9688516696774983,
+        2.9688516696774983,
+        2.9688516696775054,
+        2.968851669677475,
+        2.968851669677475
+      ],
+      "summary": {
+        "valid": 5,
+        "identical": 0,
+        "disagreement": 0,
+        "median": 2.9688516696774983,
+        "p95": 2.968851669677504
+      },
+      "exact_near_fractions": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "occupancy": [
+        10,
+        10,
+        10
+      ],
+      "p3": {
+        "overall": {
+          "within": 0.002547879842683989,
+          "total": 49.999999999999986,
+          "score": 0.9999490424031463
+        },
+        "center": {
+          "within": 0,
+          "total": 19.999999999999996,
+          "score": 1
+        },
+        "lengths": {
+          "within": 0.002547879842683989,
+          "total": 29.999999999999993,
+          "score": 0.9999150706719105
+        },
+        "rotation": {
+          "within": 0,
+          "total": 0,
+          "score": null
+        }
+      }
+    },
+    "y": {
+      "ratios": [
+        2.9688516696774983,
+        2.9688516696774983,
+        2.9688516696775054,
+        2.968851669677475,
+        2.968851669677475
+      ],
+      "summary": {
+        "valid": 5,
+        "identical": 0,
+        "disagreement": 0,
+        "median": 2.9688516696774983,
+        "p95": 2.968851669677504
+      },
+      "exact_near_fractions": [
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ],
+        [
+          0.5,
+          0
+        ]
+      ],
+      "occupancy": [
+        10,
+        10,
+        10
+      ],
+      "p3": {
+        "overall": {
+          "within": 0.002547879842683989,
+          "total": 49.999999999999986,
+          "score": 0.9999490424031463
+        },
+        "center": {
+          "within": 0,
+          "total": 19.999999999999996,
+          "score": 1
+        },
+        "lengths": {
+          "within": 0.002547879842683989,
+          "total": 29.999999999999993,
+          "score": 0.9999150706719105
+        },
+        "rotation": {
+          "within": 0,
+          "total": 0,
+          "score": null
+        }
+      }
+    },
+    "z": {
+      "ratios": [
+        2.9688516696774983,
+        2.9688516696774983,
+        2.9688516696775054,
+        2.968851669677475,
+        2.968851669677475
+      ],
+      "summary": {
+        "valid": 5,
+        "identical": 0,
+        "disagreement": 0,
+        "median": 2.9688516696774983,
+        "p95": 2.968851669677504
+      },
+      "exact_near_fractions": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "occupancy": [
+        10,
+        10,
+        10
+      ],
+      "p3": {
+        "overall": {
+          "within": 0.002547879842683989,
+          "total": 49.999999999999986,
+          "score": 0.9999490424031463
+        },
+        "center": {
+          "within": 0,
+          "total": 19.999999999999996,
+          "score": 1
+        },
+        "lengths": {
+          "within": 0.002547879842683989,
+          "total": 29.999999999999993,
+          "score": 0.9999150706719105
+        },
+        "rotation": {
+          "within": 0,
+          "total": 0,
+          "score": null
+        }
+      }
+    }
+  }
+}

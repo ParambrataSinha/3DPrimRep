@@ -1,0 +1,170 @@
+# Technical specification
+
+The [Day 1 CPU checks](../README.md#run-the-day-1-cpu-checks) cover only the approved synthetic portion of this design. Read [decisions](DECISIONS.md) before selecting a convention, threshold or dependency version. The interfaces below describe information that must survive a stage boundary. They do not prescribe a storage library.
+
+## Planned repository
+
+```text
+3DPrimRep/
+├── README.md
+├── AGENTS.md
+├── docs/
+├── configs/
+├── src/primrep/
+│   ├── data/
+│   ├── geometry/
+│   ├── orderings/
+│   ├── predictors/
+│   ├── models/
+│   ├── training/
+│   └── evaluation/
+├── tests/
+│   └── fixtures/
+├── scripts/
+├── results/
+└── artifacts/                 # Local, excluded from Git
+```
+
+The repository root holds documentation and, later, reproducible configuration and small result tables. Future scripts call the package stages below. Bulky outputs use a configurable artifact root. The [portability rules](GUIDELINES.md) govern what may enter Git.
+
+## Environments
+
+| Profile | Proposed components | What needs verification |
+|---|---|---|
+| Common | Git, isolated Python, NumPy, SciPy, PyTorch, YAML reader, pandas, Matplotlib, pytest | Record OS, architecture, interpreter and exact versions after smoke tests. Check parsing, linear algebra, tests and plotting. |
+| CPU | CPU-compatible PyTorch and FAISS, pinned ShapeAssembly source | Verify imports and execution on a nested example. Confirm the runtime can return cuboids without a GPU. |
+| GPU | Compatible CUDA PyTorch build and driver, same scientific dependencies | Record GPU model, VRAM, driver, runtime and precision. Verify forward, backward, sampling, evaluation and restore. |
+
+The upstream [executor imports](https://github.com/rkjones4/ShapeAssembly/blob/cc22bd84afb65e8e37c7d14bebd9a4a629b5d943/code/ShapeAssembly.py#L1-L10) include FAISS. Source inspection does not establish current platform compatibility. Only the smaller [Day 1 profile](../requirements-day1.txt) has been tested. Its [run record](RESULTS.md#day-1) lists the exact environment. Use the same pinned release for the executor and input programs, recording patches separately.
+
+## Extraction and provenance
+
+Reference revision of [ShapeAssembly](https://github.com/rkjones4/ShapeAssembly/tree/cc22bd84afb65e8e37c7d14bebd9a4a629b5d943) is `cc22bd84afb65e8e37c7d14bebd9a4a629b5d943`. Read the released text programs under `code/data`. The [hierarchical execution path](https://github.com/rkjones4/ShapeAssembly/blob/cc22bd84afb65e8e37c7d14bebd9a4a629b5d943/code/ShapeAssembly.py#L1364-L1423) accepts a parsed hierarchy from `make_hier_prog(lines)`. Calling `hier_execute(root, return_cubes=True)` exposes leaf cuboids before conversion to mesh. The list alone is insufficient to reconstruct their origins.
+
+| Order | Defined by | Rule |
+|---|---|---|
+| Execution | Operations within the source program | Preserve attachment and squeeze sequence. Execute once per source instance set and reuse the geometry. |
+| Executor traversal | Queue of visited program instances and emitted leaves | Keep the actual return index for auditing. The executor may emit a root leaf before a previously declared child program's leaves. |
+| Declaration | Source positions and hierarchy | Expand a child depth-first at its parent's declaration position. Place reflected copies immediately after their source. Resolve ambiguous groups under D003. |
+| Experimental | A candidate permutation of the final leaf multiset | Reindex existing leaves only. No candidate may re-execute or alter the program. |
+
+Before execution, index declarations by hierarchical source path and local position. Carry instance paths through the executor's queue, including copied subtrees. Associate every final leaf with the original declaration and the full chain of symmetry events. Where the runtime drops this information, trace the events during the same execution. Never reconstruct identity by coordinates, names alone or return position.
+
+| Record | Required information |
+|---|---|
+| Program | Source revision, category, shape ID, program ID, source digest, parse and execution status, failure reason, emitted count |
+| Leaf instance | Stable instance ID, original cuboid ID, ancestor program and instance paths, local declaration index, parent and source links, executor index |
+| Symmetry lineage | Ordered operations along the path, source instance, operation type, axis, parameters and generated-copy index at each expansion |
+| Geometry | World-space centre, full lengths, frame, original and canonical encoding, reconstruction check |
+| Ordering view | Shape ID, rule and version, permutation of instance IDs, primary keys, ties, eligibility and mask |
+
+Exclude bounding boxes and intermediate containers. Keep reflected and translated leaves even when coincident. Retain failed records separately. For the declaration audit, compare the relative order of independently recognisable part types across sampled files. Unverifiable semantics cannot validate a proxy. Preserve the lineage even if this arm is dropped.
+
+## Geometry and representation
+
+Use a right-handed y-up world convention. Preserve original program units and document any source-to-world mapping. A column vector $u$ in local coordinates maps to $c+Ru$, where $c$ is the centre, $R$ has the box axes as columns and $\ell$ contains **full** positive side lengths in corresponding order. The eight corners use $u_i=\pm \ell_i/2$. Record numeric dtype, conversion and tolerance for every geometry check. Metric units must not be assumed.
+
+For a proper frame, a signed permutation matrix $Q$ with determinant $+1$ gives the same box under $(R,\ell)\mapsto(RQ,|Q|^\top \ell)$. Check all 24 such relabellings, including equal sides. Check orthogonality, handedness, finite values and corners as an unordered set. Flag malformed or reflected frames for explicit handling. For [Batch A](DECISIONS.md#batch-a), [canonicalize](../src/primrep/geometry/boxes.py) maximises the trace of RQ over the 24 choices, using the smallest row-major rotation tuple on an exact tie. This minimises distance from the identity in Frobenius norm. It avoids sorting by length, but orientation boundaries remain. The original box is preserved and Q is returned. The synthetic validator checks the frame Gram matrix against identity within 64 float64 machine epsilons and rejects improper frames. This roundoff guard does not define a real-executor acceptance threshold. The eight-corner assignment checks one box's reconstruction only. It is unrelated to the optional shape-level quotient diagnostic.
+
+Let $n_s$ be the executed leaf count of shape $s$. Measure the full histogram before eligibility changes. The proposal takes $K=\max_s n_s$ over the documented extraction population. Report counts and any exclusions under D004. Never assume 12 slots. Separate this structural census from estimating preprocessing on allowed training shapes under D013.
+
+For each shape keep an ordered feature array of shape $K \times d$, an existence vector of length $K$ and the link back to real instance IDs. In Batch A, $d=12$ consists of centre, full lengths, then the first and second rotation columns. For a proper rotation the third column is their cross product. The boolean existence flag is stored separately, giving 13 coordinates per slot in total. A batch adds a leading batch dimension. Preserve the same set of real leaves and the same K across compared orderings. The existence vector records real versus padded slots regardless of the chosen model interface.
+
+### Candidate rules
+
+- Volume uses the product of full lengths and a deterministic tie-break.
+- Centre x, y (height) and z each lead a lexicographic key with the other two coordinates following.
+- Hilbert uses a spatial index of centres on a documented common grid.
+- Fixed random uses one replayable permutation per shape, independent of training seed, machine and input enumeration.
+- Declaration uses the audited source rule above only when the check passes.
+
+Under [Batch B](DECISIONS.md#batch-b), [scalar_order](../src/primrep/orderings/__init__.py) takes a mapping from opaque integer instance IDs to canonical boxes. It returns ordered IDs and primary values. Sort the following keys ascending on canonical geometry before applying the shared transform. Volume uses (−V, x, y, z). X uses (x, y, z), Y uses (y, z, x) and Z uses (z, x, y). Append canonical full lengths and the six canonical rotation entries, then a stable non-semantic instance ID only for identical geometry. Preserve duplicate instances. Compare keys exactly. No labels or traversal indices are permitted. Quantisation, random mapping and pilot allocation remain pending under D001.
+
+### Comparability
+
+For an input channel $j$, the transformation $z_j=w_j(x_j-\mu_j)/s_j$ separates centring, scale and weight. The [Batch A implementation](../src/primrep/data/scaling.py) fits population statistics once on an unpadded matrix of real training rows. The caller supplies the permitted pool. Exactly constant channels use their observed value and unit scale. In synthetic tests the three blocks use weights $1/\sqrt{3}$, $1/\sqrt{3}$ and $1/\sqrt{6}$ respectively. Append zeros after transforming real rows, retaining a separate boolean mask. The transform computes in float64 and packs float32 inputs. It refuses to truncate real leaves. D005–D007 keep real-data scaling, near-constant channels and training policy open.
+
+[The labelled chair fixture](../src/primrep/data/synthetic.py) uses a fixed seat and two unit-height legs at x = ±0.5, with volumes 1/16 ± δ. The labels remain external to the feature vectors. No ordering is selected by the fixture.
+
+Shared training statistics and ordering-specific or slot-wise statistics can give different covariance spectra and distances on identical geometry. Fitting on pads biases means toward the sentinel. Counting padded coordinates can turn cardinality into a shortcut. Unit changes or extra rotation channels can dominate a vector norm. A zero scale makes the expression undefined.
+
+Record the fitted population, axis of reduction, constant-channel rule, weights and order of masking, scaling and padding for each stage. Distinguish presence as a target from a mask on geometry. State how each enters the model, loss, predictors and decoding. Consult D005–D007 before comparing scores.
+
+## Flow and predictors
+
+Flatten the approved ordered representation to a data vector $x_1$. Draw independent $x_0\sim\mathcal N(0,I)$ of the same modelled dimension. Time advances from noise to data. A slot-aware transformer predicts the velocity
+
+$$
+x_t=(1-t)x_0+t x_1,\qquad v=x_1-x_0,\qquad 0\le t\le1.
+$$
+
+**P1 · Neighbour distortion and ties.** For ordering $o$, representation $R_o$ and nearby shapes $a,b$ use
+
+$$
+\rho_o(a,b)=\frac{d_{\mathrm{rep}}(R_o(a),R_o(b))}{d_{\mathrm{shape}}(a,b)}.
+$$
+
+Build an ordering-invariant descriptor shortlist within the allowed pool. Rerank with Chamfer distance (CD) on common geometry samples. Store neighbours, distances, pool IDs, sampling seeds and graph digest. Reuse this graph across rules for the same pool. Verify recall on a subset by searching the whole eligible pool for those queries only. Exclude self-matches by identity. A distinct zero-distance pair has an undefined ratio. Count such pairs and apply only the approved reporting policy. Record exact and near-tie fractions with denominators. D008, D011 and D013 govern these choices.
+
+### Synthetic P1
+
+For the [Batch B](DECISIONS.md#batch-b) synthetic pairs, [P1](../src/primrep/predictors/distortion.py) uses the Euclidean norm of the flattened difference of the 12 weighted coordinates per real slot in float64, at equal cardinality only. Sample all eight corners per box, retaining multiplicity. Compute both directional means of nearest-point Euclidean distances and take their arithmetic mean. Reuse that unsquared Chamfer distance for all rules. If it is zero, distinguish zero representation difference from a disagreement. Exclude both from ratio summaries, report counts and leave undefined summaries unavailable. Report the median and linearly interpolated 95th percentile of valid pair ratios.
+
+Count adjacent equal primary values before considering secondary keys. For volume divide the absolute gap by the larger volume. For each centre axis divide by the full extent of the world-space corners on that axis. Retain gaps. The synthetic near-tie fraction counts strictly positive normalised gaps up to and including 0.01. Both fractions use the number of adjacent gaps. Report unavailable fractions for fewer than two real boxes and flag degenerate extents. Neither statistic changes sorting. Real sampling and unequal-cardinality distances remain pending.
+
+### P2
+
+**P2 · Velocity irreducible variance.** For $t<1$, $v=(x_1-x_t)/(1-t)$ conditional on $x_t$. Thus the expected trace of conditional velocity covariance is
+
+$$
+IV(t)=\frac{\mathbb E[\operatorname{Tr}\operatorname{Cov}(x_1\mid x_t)]}{(1-t)^2}.
+$$
+
+For a Gaussian data approximation with covariance eigenvalues $\lambda_i$ after the documented coordinate treatment,
+
+$$
+IV_G(t)=\sum_i\frac{\lambda_i}{(1-t)^2+t^2\lambda_i},
+\qquad
+\int_0^1 IV_G(t)\,dt=\frac{\pi}{2}\sum_i\sqrt{\lambda_i}.
+$$
+
+Zero eigenvalues contribute zero to the integral. Avoid direct singular endpoint substitution. A global rescaling by $a$ multiplies the integral by $|a|$. Compare like coordinate treatments. The Gaussian approximation uses only second-order structure.
+
+For the empirical variant, weight reference vectors by their Gaussian likelihood of the intermediate query $x_t$ under the FM path. Evaluate posterior covariance on queries withheld from this reference pool within approved training data. Record effective support and times under D009. Late-time mass can collapse to a single reference, biasing variance downward. Do not infer wall behaviour from that collapse.
+
+### Empirical P2
+
+[D009-B](DECISIONS.md#d009-b) gives each of the ten complete reference chairs equal prior mass. The [posterior estimator](../src/primrep/predictors/empirical.py) consumes an N × D reference matrix and noisy states with final dimension D. It returns probabilities over N endpoints, conditional endpoint means and total velocity variance for each observation. Only the [synthetic measurement procedure](../src/primrep/d009b.py) knows the query and reference perturbation signs. With $s=1-t$ and noisy observation $y$, compute
+
+$$
+w_i=\operatorname{softmax}_i\left(-\frac{\|y-t r_i\|^2}{2s^2}\right),\qquad
+\mu=\sum_i w_i r_i,\qquad
+I(y,t)=\frac{\sum_i w_i\|r_i-\mu\|^2}{s^2}.
+$$
+
+Use float64 and subtract the largest log likelihood before exponentiation. Keep every reference and sum over dimensions. Divide by 36 only for the supplementary per-coordinate measurement. Reject invalid inputs and nonfinite intermediates. No bandwidth or search approximation.
+
+**Inputs.** In decreasing magnitude and positive then negative order, use reference perturbations ±1/128 through ±1/2048 by halving, and disjoint queries ±3/512 through ±3/4096 by halving. Fit the existing shared transformation on the 30 valid reference boxes only. Use the four scalar ordering views and flatten three weighted real boxes to 36 coordinates. No padding or existence channel. For a same-time Gaussian comparison, square singular values of the centred reference matrix divided by the square root of the reference count to obtain its population covariance spectrum.
+
+**Sampling.** Seed NumPy PCG64 with 20261219. Draw independent standard normal values in query, draw, primitive (seat, left, right), channel order, 256 draws per query. Permute the noise blocks with each query's primitive permutation. Reuse the bank for every rule and time. Hash the little-endian float64 C-order bytes. For $t$ in 0.3, 0.4, 0.5, 0.6 and 0.7 use $y=tq+s\epsilon$. Reserve 0 and 0.95 for analytical and collapse checks only.
+
+**Reporting.** Average within each query then equally across the eight queries. Report the Monte Carlo standard error $\sqrt{\sum_j s_j^2/M}/Q$ for $Q$ queries, $M$ draws each and within-query sample variances $s_j^2$ using denominator $M-1$. Apply the same calculation to paired draw differences. This quantifies noise sampling conditional on these queries. The held-out average of a finite-reference posterior is distinct from population VIV. Keep times separate. Do not integrate the empirical grid or use any ordering rank as a pass condition.
+
+**Support.** Per observation record effective sample size $1/\sum_i w_i^2$ and maximum posterior weight. Summarise mean, median and fifth percentile of effective size, mean maximum weight, and rates below 2 effective references or at least 0.99 maximum weight. As an oracle only, partition posterior mass by the sign of each reference perturbation. Report both masses and the mean of their per-observation minimum. No label enters the estimator. The flags never filter observations.
+
+### Slot consistency
+
+[P3](../src/primrep/predictors/consistency.py) takes a shapes × slots × 12 geometry array and a separate boolean shapes × slots mask. It measures the fraction of geometric variation explained by slot membership. For valid rows only, let $z_{ik}$ denote the weighted geometry of shape $i$ at slot $k$, $\mu_k$ its slot mean and $\mu$ the pooled mean. Sum over all valid observations.
+
+$$
+W=\sum_{i,k}\|z_{ik}-\mu_k\|^2,\qquad T=\sum_{i,k}\|z_{ik}-\mu\|^2,\qquad P3=1-W/T.
+$$
+
+Use all 12 geometric coordinates and report centre, full-length and rotation blocks separately. Weight each real observation equally. Report occupancy per slot, flag support below two and ignore empty slots. Singletons contribute zero within-slot dispersion. Return unavailable for each zero-total block or overall zero total. Higher values indicate greater geometric consistency. Sorting by a measured attribute can create consistency mechanically. This statistic does not establish semantic identity or predictive utility.
+
+## Stage outputs
+
+1. The extraction manifest and split manifest identify which shapes feed each later stage. Preserve source and representation hashes separately.
+2. Each predictor output links its ordering, transform, graph where applicable, input pool, score components, coverage, warnings and runtime to a configuration digest.
+3. The selector consumes these measurements under the [preregistration](PREREGISTRATION.md). Training consumes the approved ordering view, split, model settings and seed. Save progress using the [recovery contract](GUIDELINES.md#portable-export).
+4. Evaluation links samples, metric configuration and checkpoint to the experiment ID. Retain disaggregated results for pairing, uncertainty and accounting in the [results record](RESULTS.md).

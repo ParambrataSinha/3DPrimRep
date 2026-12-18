@@ -1,0 +1,117 @@
+{
+  "experiment": "E-WP01-001",
+  "scope": "Day 1 synthetic CPU checks only. T03 geometry only.",
+  "date_utc": "2026-12-18",
+  "approval": "Batch A",
+  "platform": "macOS 27.3 arm64",
+  "python": "3.13.5",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pytest": "9.2.0",
+    "iniconfig": "2.3.1",
+    "packaging": "26.4",
+    "pluggy": "1.7.0",
+    "pygments": "2.21.0"
+  },
+  "attempts": [
+    {
+      "id": "A01",
+      "utc": "18:28:14",
+      "location": "local checkout",
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "wall_s": 8.97,
+      "user_s": 1.24,
+      "system_s": 0.18,
+      "peak_rss_bytes": null
+    },
+    {
+      "id": "A02",
+      "utc": "18:28:45",
+      "location": "isolated copy on same host with new environment",
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "wall_s": 8.099344541999017,
+      "user_s": 1.383054,
+      "system_s": 0.19052,
+      "peak_rss_bytes": 110084096
+    }
+  ],
+  "manifest_sha256": "74a67027663821bb1aae100f85162ba8e1130cfd54394ec8bd766c53f43b4a15",
+  "inputs_sha256": {
+    "pyproject.toml": "52716a0d06c430176d97458a64db575c85c3b3f1b3c5703d1c2c26f40430676c",
+    "requirements-day1.txt": "9f76a25755ca8d04904ca13609c9f1bfe56a64737eb4158edb770cc3c4b71a53",
+    "src/primrep/__init__.py": "82e929483211bc4b519774329d7af7cf03f3a117d387a0237f84c2707fea5521",
+    "src/primrep/data/__init__.py": "29422fbb693b672909b15ef1d85ce12c090ed63a6dac61ba106b5b6e25c3629a",
+    "src/primrep/data/scaling.py": "874dc5a57c5e264288c11efbf3d848eb69e778c8398de88a16392ce7508fe42f",
+    "src/primrep/data/synthetic.py": "4f649227051d2b072f9b4b2641c44f794dd1dcb217bfe8782a059c86a3d12ff9",
+    "src/primrep/geometry/__init__.py": "6af6ab48e926d731a7a93fc6a2d2fa94951947acf3bfe90bab7b21b7deaf1943",
+    "src/primrep/geometry/boxes.py": "04c55d44abcef67fd4210c36df1b787dc2819db097a64d2b791b8b786ea36c43",
+    "src/primrep/predictors/__init__.py": "f3d4c22bcae29873976d61681cca6c11d1bacba8d2e60a5596eedf7f068f1ec1",
+    "src/primrep/predictors/analytic.py": "fe3623eec62418411e0496829271245a3aa8de1785b587d19ed896866af82ac0",
+    "tests/test_analytic.py": "f5c1c6b20b99c0d9863dcd3723fcf0f16cf1bbe3408dadfa41d24dd1450bd116",
+    "tests/test_geometry.py": "511a0137f8420687795fcbafadd0ae23de012a900ab87d23b4f4c754c162fe8d",
+    "tests/test_scaling.py": "4c4b3c29d7ad65b9de4d6c445b0a1c9d57e5fbd743c9a2fddbccecebd9f1e5f7"
+  },
+  "all_properties_identical": true,
+  "passed_checks_and_properties": {
+    "test_t01_pointwise_variance": {
+      "variance": 4
+    },
+    "test_t02_atomic_wall[1-30575]": {
+      "last_slope": 30574.99401606186,
+      "relative_errors": [
+        0.00005009962632596121,
+        0.000012525470442392717,
+        0.0000031314028435813768,
+        7.828529253739447e-7,
+        1.9571343057300794e-7
+      ]
+    },
+    "test_t02_atomic_wall[2-122450]": {
+      "last_slope": 122449.90425708723,
+      "relative_errors": [
+        0.00020011698539823541,
+        0.00005003825479510393,
+        0.000012510126868980898,
+        0.0000031275669070129908,
+        7.818939384840462e-7
+      ]
+    },
+    "test_t16_gaussian_quadrature[spectrum0]": {
+      "quadrature": 1.5707963267948966,
+      "closed": 1.5707963267948966
+    },
+    "test_t16_gaussian_quadrature[spectrum1]": {
+      "quadrature": 5.497787143782139,
+      "closed": 5.497787143782138
+    },
+    "test_t16_gaussian_quadrature[spectrum2]": {
+      "quadrature": 3.9269908169872414,
+      "closed": 3.9269908169872414
+    },
+    "test_t16_gaussian_quadrature[spectrum3]": {
+      "quadrature": 0,
+      "closed": 0
+    },
+    "test_invalid_spectrum_and_endpoint": {},
+    "test_t04_all_relabellings[lengths0]": {
+      "max_relative_corner_error": 8.881784197001253e-17
+    },
+    "test_t04_all_relabellings[lengths1]": {
+      "max_relative_corner_error": 1.1102230246251565e-16
+    },
+    "test_t04_all_relabellings[lengths2]": {
+      "max_relative_corner_error": 1.5700924586837752e-16
+    },
+    "test_t04_exact_orientation_tie": {},
+    "test_t04_reject_malformed_without_repair": {},
+    "test_t03_geometry_only": {},
+    "test_t16_group_balance_and_storage": {},
+    "test_t16_training_transform_reused_across_permutations_and_k": {},
+    "test_t16_constant_channels_and_unseen_rows": {}
+  }
+}
