@@ -94,11 +94,11 @@ For each shape keep an ordered feature array of shape $K \times d$, an existence
 - Fixed random uses one replayable permutation per shape, independent of training seed, machine and input enumeration.
 - Declaration uses the audited source rule above only when the check passes.
 
-Under [Batch B](DECISIONS.md#batch-b), [scalar_order](../src/primrep/orderings/__init__.py) takes a mapping from opaque integer instance IDs to canonical boxes. It returns ordered IDs and primary values. Sort the following keys ascending on canonical geometry before applying the shared transform. Volume uses (−V, x, y, z). X uses (x, y, z), Y uses (y, z, x) and Z uses (z, x, y). Append canonical full lengths and the six canonical rotation entries, then a stable non-semantic instance ID only for identical geometry. Preserve duplicate instances. Compare keys exactly. No labels or traversal indices are permitted. Quantisation, random mapping and pilot allocation remain pending under D001.
+Under [Batch B](DECISIONS.md#batch-b), [scalar_order](../src/primrep/orderings/__init__.py) takes a mapping from opaque integer instance IDs to canonical boxes. It returns ordered IDs and primary values. Sort the following keys ascending on canonical geometry before applying the shared transform. Volume uses (−V, x, y, z). X uses (x, y, z), Y uses (y, z, x) and Z uses (z, x, y). Append canonical full lengths and the six canonical rotation entries, then a stable non-semantic instance ID only for identical geometry. Preserve duplicate instances. Compare keys exactly. No labels or traversal indices are permitted. For the pilot use the [Batch K override](#batch-k-representation).
 
 ### Comparability
 
-For an input channel $j$, the transformation $z_j=w_j(x_j-\mu_j)/s_j$ separates centring, scale and weight. The [Batch A implementation](../src/primrep/data/scaling.py) fits population statistics once on an unpadded matrix of real training rows. The caller supplies the permitted pool. Exactly constant channels use their observed value and unit scale. In synthetic tests the three blocks use weights $1/\sqrt{3}$, $1/\sqrt{3}$ and $1/\sqrt{6}$ respectively. Append zeros after transforming real rows, retaining a separate boolean mask. The transform computes in float64 and packs float32 inputs. It refuses to truncate real leaves. D005–D007 keep real-data scaling, near-constant channels and training policy open.
+For an input channel $j$, the transformation $z_j=w_j(x_j-\mu_j)/s_j$ separates centring, scale and weight. The [Batch A implementation](../src/primrep/data/scaling.py) fits population statistics once on an unpadded matrix of real training rows. The caller supplies the permitted pool. Exactly constant channels use their observed value and unit scale. In synthetic tests the three blocks use weights $1/\sqrt{3}$, $1/\sqrt{3}$ and $1/\sqrt{6}$ respectively. Append zeros after transforming real rows, retaining a separate boolean mask. The transform computes in float64 and packs float32 inputs. It refuses to truncate real leaves. [Batch K](#batch-k-representation) extends this transform to real chairs.
 
 [The labelled chair fixture](../src/primrep/data/synthetic.py) uses a fixed seat and two unit-height legs at x = ±0.5, with volumes 1/16 ± δ. The labels remain external to the feature vectors. No ordering is selected by the fixture.
 
@@ -122,11 +122,45 @@ $$
 
 Build an ordering-invariant descriptor shortlist within the allowed pool. Rerank with Chamfer distance (CD) on common geometry samples. Store neighbours, distances, pool IDs, sampling seeds and graph digest. Reuse this graph across rules for the same pool. Verify recall on a subset by searching the whole eligible pool for those queries only. Exclude self-matches by identity. A distinct zero-distance pair has an undefined ratio. Count such pairs and apply only the approved reporting policy. Record exact and near-tie fractions with denominators. D008, D011 and D013 govern these choices.
 
+### WP03 geometry
+
+[Batch E](DECISIONS.md#batch-e) uses float64 native coordinates. Choose the lexicographically first program key per training group for geometry only. Sort canonical boxes by the twelve geometric coordinates. Retain repeated boxes. Enumerate local x, y, z faces, negative then positive, with both transverse axes in ascending index order. All six faces count including internal overlaps. Allocate 512 points by face area, floor then largest remainder, stable face index for ties. Use a scrambled two-dimensional Sobol sequence with seed 31003 and a 1,024-point block per face, taking its allocated prefix. Repeat allocation at 1,024 for the diagnostic. Map face points to world space. A small face may receive zero samples.
+
+Use the mean of the two directed means of unsquared nearest-point Euclidean distances. Report zero edges and keep them in the graph. Subsequent ratios with zero denominator remain undefined, with agreement and disagreement counted separately. Keep every finite positive distance. Take 8³ cell centres in the common cube centred on pooled training corner bounds with side equal to their largest span. The descriptor is each centre's nearest sample distance. Compare by Euclidean norm. See [retrieval protocol](PREREGISTRATION.md#batch-e-retrieval).
+
+Apply the [synthetic scalar gap convention](#synthetic-p1) to real volume, x, y and z separately, with exact equality and strictly positive normalised gaps through 0.01. Record original gaps, equal-group mean fractions, pooled group-gap fractions and original program counts for continuity. No threshold alters sorting. This does not extend the synthetic numerator or establish a real predictor ranking.
+
+### Batch F sampling
+
+[Batch F](PREREGISTRATION.md#batch-f-amendment) compares 1,024 with 2,048 points. Recompute the allocation at each budget using the [same face mapping](#wp03-geometry). Opposite faces have equal area, so any face receives at most half the even budget after rounding. At 2,048 the existing blocks suffice. Preserve the sequence prefix on each face for the common allocation. Whole clouds need not be nested. Check both earlier clouds against the archived bytes and reverse leaf order to check the new one.
+
+Reconstruct the exhaustive 1,024 rankings. At 2,048 rank the same eligible groups for each query. Compute a symmetric distance once per unordered pair and score directed ranks separately. For each original top-ten edge, even a displaced one, record its new rank, signed change $d_{2048}-d_{1024}$ and, for positive distances, $|d_{2048}-d_{1024}|/d_{1024}$. Use linear percentile interpolation. Check zero transitions across the entire search. The [registered gates](PREREGISTRATION.md#batch-f-amendment) precede descriptor construction.
+
+### Batch G sampling
+
+Extend the [existing geometry](#wp03-geometry) with S-B. Draw $2^{20}$ scrambled 2-D Sobol points using the original seed interface and seed 31003. Split into two banks of 512 disjoint blocks of 1,024 points. For zero-based face $f$ and within-face offset $j$, the global index is $524288\lfloor j/1024\rfloor+1024f+(j\bmod1024)$. Require $0\le f<512$ and $0\le j<2048$. The first bank must reproduce the original sequence byte for byte. Recompute the same area allocation for each budget. Opposite face areas bound each count at 2,048 for 4,096 samples. Do not clip or redistribute overflow. Distinct faces use disjoint indices within a shape. Reuse the mapping across shapes.
+
+Preserve common face prefixes. Concatenated blocks and arbitrary prefixes carry no claim of contiguous Sobol balance. An extended face uses more than 1,024 points. Count points above that offset and flag an edge if either endpoint has such a face. Retain [Batch F distance and ranking conventions](#batch-f-sampling) with the [new budgets](PREREGISTRATION.md#batch-g-amendment).
+
+### Batch H geometry
+
+Keep the [Batch G clouds](#batch-g-sampling) as sources, with duplicates. For each target cuboid set $q=|R^T(p-c)|-\ell/2$. Its boundary distance is $|\|\max(q,0)\|_2+\min(\max_i q_i,0)|$. Take the minimum **after** absolute value across all leaves, retaining internal faces. Average over points, then average both directions equally. This symmetric Chamfer-style dissimilarity PS can vanish for different primitive multisets. Keep raw distances. Review at or below $10^{-12}\max(1,L)$ with L the largest absolute world coordinate (including corners) or full side length across the pair. Use this tolerance for verification only.
+
+For matched clouds the target excess $E_N=PP_N-PS_N$ must be nonnegative within tolerance because each sampled target belongs to a boundary. The signed 2,048 minus 4,096 change in PP equals the PS change plus the change in E. Source sampling and allocation still affect PS.
+
+### Batch I retrieval
+
+Use the [Batch H surface](#batch-h-geometry) at 2,048 points, with original samples and numerical flags. Evaluate exact unsigned distances from the 512 shared Batch E cell centres to each shape's primitive boundaries. Compare these raw vectors by unweighted Euclidean distance. Exclude self and use nested prefixes. Rerank by PS. Cache symmetric pairs once while retaining ten directed neighbours per group. Preserve group membership, counts, ranks, both distances, ties, source, panel, population, split and gate digests. Reuse only for the identical geometry population and measurement configuration. No model weighting follows from grouping.
+
+### Batch J graph
+
+[Fixed-512](PREREGISTRATION.md#batch-j-retrieval) uses the existing Batch I descriptor order and sealed PS cache. graph.npz stores sorted group keys, neighbour indices, ranks, PS distances, descriptor distances, counts, neighbour counts, boundary ties and stage digests. The calibration field points to fixed.json, linking the preserved historical 512 evidence separately from the original 384 selection. members.json maps nodes to programs. Preserve all ten directed outgoing edges and the split identity. [Verification instructions](../README.md#verify-wp03-batch-j).
+
 ### Synthetic P1
 
 For the [Batch B](DECISIONS.md#batch-b) synthetic pairs, [P1](../src/primrep/predictors/distortion.py) uses the Euclidean norm of the flattened difference of the 12 weighted coordinates per real slot in float64, at equal cardinality only. Sample all eight corners per box, retaining multiplicity. Compute both directional means of nearest-point Euclidean distances and take their arithmetic mean. Reuse that unsquared Chamfer distance for all rules. If it is zero, distinguish zero representation difference from a disagreement. Exclude both from ratio summaries, report counts and leave undefined summaries unavailable. Report the median and linearly interpolated 95th percentile of valid pair ratios.
 
-Count adjacent equal primary values before considering secondary keys. For volume divide the absolute gap by the larger volume. For each centre axis divide by the full extent of the world-space corners on that axis. Retain gaps. The synthetic near-tie fraction counts strictly positive normalised gaps up to and including 0.01. Both fractions use the number of adjacent gaps. Report unavailable fractions for fewer than two real boxes and flag degenerate extents. Neither statistic changes sorting. Real sampling and unequal-cardinality distances remain pending.
+Count adjacent equal primary values before considering secondary keys. For volume divide the absolute gap by the larger volume. For each centre axis divide by the full extent of the world-space corners on that axis. Retain gaps. The synthetic near-tie fraction counts strictly positive normalised gaps up to and including 0.01. Both fractions use the number of adjacent gaps. Report unavailable fractions for fewer than two real boxes and flag degenerate extents. Neither statistic changes sorting. See [Batch K](#batch-k-representation) for real edges.
 
 ### P2
 
@@ -184,3 +218,17 @@ Use all 12 geometric coordinates and report centre, full-length and rotation blo
 2. Each predictor output links its ordering, transform, graph where applicable, input pool, score components, coverage, warnings and runtime to a configuration digest.
 3. The selector consumes these measurements under the [preregistration](PREREGISTRATION.md). Training consumes the approved ordering view, split, model settings and seed. Save progress using the [recovery contract](GUIDELINES.md#portable-export).
 4. Evaluation links samples, metric configuration and checkpoint to the experiment ID. Retain disaggregated results for pairing, uncertainty and accounting in the [results record](RESULTS.md).
+
+### Batch K representation
+
+Use native canonical features. Height compares (y,x,z) overriding synthetic Y, volume (−V,x,y,z), Hilbert (index,x,y,z). Finish with lengths, rotation and opaque ID as above. Quantise XYZ centres on the training corner cube with span=max(hi−lo), origin=(lo+hi−span)/2. Floor 1024 times each unit coordinate and clip to [0,1023]. Use Skilling axes-to-transpose, forward axis exchange, Gray encoding and XYZ bit interleaving MSB first. Random sorts SHA-256 priorities on compact JSON ["3dprimrep-sprint0-random-v1",group,zero-based position] with position breaking hash ties. Positions follow full native geometry then ID.
+
+Fit the Batch A transform on canonical real rows in group and geometry order. For nonconstant channels stop for review at or below the scale floor 1e−6 × max(1,max absolute observed channel). Keep float64 predictor geometry. Model targets are 51 × 13 float32, weighted geometry then unit binary presence, with trailing all-zero rows. Noise covers every coordinate. Only the loss sees the clean mask. Per shape add geometry squared velocity error on real slots divided by 12 max(1,n) to presence MSE over 51. Padding control includes all geometry divided by 612. Retain slots with presence ≥ 0.5, record holes, empty outputs and invalid values without resampling.
+
+P1 numerator squared is the sum of squared weighted differences over the common prefix plus |n−m|. A new terminal slot costs one squared unit. An insertion may also shift every subsequent pairing. This masked dissimilarity need not obey the triangle inequality. Full sensitivity uses all 663 coordinates including presence, evaluated before float32 rounding. Divide each norm by the unchanged native PS-2048 edge distance. Never add epsilon or match boxes.
+
+### Batch L P2
+
+Reconstruct [Batch K](#batch-k-representation) float64 clean endpoints from canonical records before rounding. For each centred N × D matrix divided by √N use full singular values s. Population eigenvalues are s², integrated score π sum(s)/2. Report total, per-coordinate, trace, same-time Gaussian IV, spectrum and numerical rank (s above max(N,D) × machine epsilon × largest s). Rank threshold never truncates scores. Use all channels including binary presence, geometry-only D=612 and presence-only D=51. Preserve cross-covariance in the primary. No jitter or whitening.
+
+For [Batch L](PREREGISTRATION.md#batch-l-measurements) use the [finite posterior](#empirical-p2) formula over all references with uniform mass. Evaluate in float64 batches via dot products, omitting the common state norm from log weights. Check nonfinite values and handle cancellation near collapse via direct weighted residuals. Compare to the matched reference-only Gaussian. The held-out finite-bank mean differs from population IV. Cardinality concentration can reflect informative existence channels as well as limited support.

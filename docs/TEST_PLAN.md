@@ -1,6 +1,6 @@
 # Test plan and acceptance criteria
 
-**Day 1** · T01, T02, T04 and T16 passed under [Batch A](RESULTS.md#day-1). [Batch B](RESULTS.md#batch-b) passed T03 ordering, P1 and P3 plus the synthetic scalar-rule portions of T08 and T09. [D009-B](RESULTS.md#d009-b) completed the T03 empirical P2 check. [WP02](RESULTS.md#structural-census) covers structural T05–T07 and the provisional split boundary of T12. [Batch D](RESULTS.md#batch-d) passed real reconstruction, scalar permutations and count masks. [W15](RESULTS.md#declaration-audit) passed its primary gate. Unapproved ordering arms, model-specific T10, T11, downstream T12 and T13–T15 remain untested. The entries below define expected behaviour. Record executions under an experiment ID in [results](RESULTS.md). Reference the [technical specification](TECHNICAL_SPEC.md) and the applicable version of each [decision](DECISIONS.md).
+**Day 1** · T01, T02, T04 and T16 passed under [Batch A](RESULTS.md#day-1). [Batch B](RESULTS.md#batch-b) passed T03 ordering, P1 and P3 plus the synthetic scalar-rule portions of T08 and T09. [D009-B](RESULTS.md#d009-b) completed the T03 empirical P2 check. [WP02](RESULTS.md#structural-census) covers structural T05–T07 and the provisional split boundary of T12. [Batch D](RESULTS.md#batch-d) passed real reconstruction, scalar permutations and count masks. [W15](RESULTS.md#declaration-audit) passed its primary gate. Unapproved ordering arms, model-specific T10, downstream T12 and T13–T15 remain untested. [T11](RESULTS.md#batch-e) initially failed and [Batch J](RESULTS.md#batch-j) subsequently passed. The entries below define expected behaviour. Record executions under an experiment ID in [results](RESULTS.md). Reference the [technical specification](TECHNICAL_SPEC.md) and the applicable version of each [decision](DECISIONS.md).
 
 ## Reading the checks
 
@@ -110,6 +110,60 @@ Before acceptance verify the [five inclusive limits](DECISIONS.md#census-review)
 
 [Geometry fixtures](../tests/test_batch_d.py) include exact trace ties, repeated lengths, all axis variants, over-limit and negative frames and corrupt manifests. [Mask checks](../tests/test_verify_d.py) cover one and K real rows, altered sentinels and overflow. [Audit tests](../tests/test_audit.py) cover exclusions, copied subtrees, unequal pair counts, exactly 90%, insufficient coverage and separate flattened results. The [replay commands](../README.md#verify-batch-d-and-the-declaration-audit) check the registered bytes. T10 model noise, loss, controls and generated empty shapes await D006.
 
+## Batch E checks
+
+Use [registered gates](PREREGISTRATION.md#batch-e-retrieval). Verify point membership in local face coordinates within 1e-12 times max(1, absolute centre coordinates, largest side), analytic distance fixtures with 1e-12 absolute and relative tolerances, finite nonnegative distances, and exact same-host point, descriptor and ID invariance after shuffling. Require exact counts, exclusion of own and prohibited groups, disjoint panels, stable equal-distance decisions and rejection of corrupt or incompatible caches. Verify clean replay and restart. Preserve zero distances. Confirm tie counts against WP02. No cross-host tolerance for changed graph IDs is authorised.
+
+[Geometry and pool fixtures](../tests/test_retrieval.py), [gate fixtures](../tests/test_retrieval_gate.py) and [graph fixtures](../tests/test_graph.py) cover area rounding, symmetry, order invariance, prohibited groups, damaged chunks, threshold logic, self exclusion, resume and the production block. [The recount](../src/primrep/retrieval/verify.py) reads saved distances for the registered lengths and checks top-one distances independently. Passing software tests does not waive T11. No production graph or subsequent T12 model checks were performed.
+
+## Batch F checks
+
+Apply [the amended gates](PREREGISTRATION.md#batch-f-amendment) inclusively. Verify group disjointness and stratum sizes, original cloud bytes and per-face prefixes, full sample counts, permutation invariance and Batch E face tolerances. Confirm the 1,024 ranking against archived hashes. Measure the higher-resolution distance for the original pairs even when they leave the top ten. Test zero transitions and all three failure boundaries. A failed sampling check must leave revised confirmation unused.
+
+The [Batch F fixtures](../tests/test_batch_f.py) cover the exact thresholds, disjoint panels, the full-block thin slab and invalid distances. The [independent check](../src/primrep/retrieval/verify_f.py) reconstructs ranks and recomputes the 160 original distances at both budgets by dense comparison. [A01](RESULTS.md#batch-f) passed verification and failed the scientific S3 criterion. Amended T11 remains untested.
+
+## Batch G checks
+
+Block scientific acceptance on any integrity failure. Verify [S-B](TECHNICAL_SPEC.md#batch-g-sampling) against the original sequence and every prior cloud byte. Check every index, both sides of the 1,024 boundary, a thin slab at capacity, coincident boxes, exact budget, reversal and the existing face tolerance. Restore locked 2,048 distances and reference ranks. Independently rerank, check all 160 original pairs by dense distances at both budgets within 1e-12, verify gate arithmetic, reject corrupt chunks and reproduce a cached restart. Confirm no downstream stage was used. Apply the [amendment](PREREGISTRATION.md#batch-g-amendment).
+
+[Batch G fixtures](../tests/test_batch_g.py) cover the complete block mapping, empty faces, overflow rejection, duplicates and a partial final dense-distance tile. The [recount](../src/primrep/retrieval/verify_g.py) checks the saved rankings, paired distances, extension exposure, gate arithmetic and stop boundary. [A01](RESULTS.md#batch-g) passed integrity checks and failed S3. T11 remains suspended.
+
+## Batch H checks
+
+H01–H18 cover axis-aligned analytic answers, interior and boundary cases, rotations and all proper relabellings, thin, separate, nested, overlapping and duplicate boxes, permutation, rigid transformation, linear scaling, sampled upper bound, independent finite rectangle distances and invalid inputs. H19–H22 cover block and worker agreement, verified restart, panel pairing and isolation. Require [numerical agreement](TECHNICAL_SPEC.md#batch-h-geometry) on all H2 and H3 reference edges at both budgets. Stop on failure.
+
+[H1 fixtures](../tests/test_batch_h.py) and [chunk tests](../tests/test_retrieval_gate.py) passed. The [H2/H3 run](../src/primrep/retrieval/batch_h.py) and [recount](../src/primrep/retrieval/verify_h.py) checked both panels against finite rectangles, compared serial with worker distances and checked absence of downstream outputs. [Same-host replay](RESULTS.md#batch-h) exercised recovery from completed chunks. No live interruption or second host tested.
+
+## Batch I checks
+
+I01–I10 verify training bounds, grid, six-face oracle, invariance, duplicate and overlap handling, Euclidean ranks, deterministic tie breaks, prefixes and self exclusion. I11–I18 require 2,048 PS only, all reference edges checked by rectangles, shortlist coverage equal to reranked hits, monotonicity, inclusive thresholds, smallest pass, sealed selection and blocked downstream work on failure. I19–I26 enforce both gate identities, training-only inputs, corrupt or incompatible cache rejection, restart, independent recount, all graph rows, nearest edge per node and isolated replay. Use [Batch H tolerances](TECHNICAL_SPEC.md#batch-h-geometry).
+
+[Batch I fixtures](../tests/test_batch_i.py), [retrieval stages](../src/primrep/retrieval/batch_i.py) and [recount](../src/primrep/retrieval/verify_i.py) verified descriptor and cache consistency, gates, all panel reference edges, stage isolation and completed-cache recovery. [R1 failed](RESULTS.md#batch-i). Production I23–I24 and graph-specific I25/T12 remain untested. No live interruption or second machine tested.
+
+## Batch J checks
+
+J01–J11 require historical calibration recount, immutable 384 verdict, fixed 512, panel exclusion, deterministic strata and exact descriptor, pool and PS cache compatibility. J12–J17 enforce one confirmation configuration, identical coverage and reranking, inclusive gates, blocked production after failure or mismatched seals, and numerical review. J18–J22 require 2,950 unique rows, 29,500 directed edges, independent ranking and nearest-edge rectangle checks, verified chunk restart and isolated recovery. See [protocol](PREREGISTRATION.md#batch-j-retrieval).
+
+[Batch J](RESULTS.md#batch-j) passed T11 and graph-specific T12 checks. [Fixtures](../tests/test_batch_j.py) and [stages](../src/primrep/batch_j.py) cover exclusion, fixed selection and production gating. The [recount](../src/primrep/retrieval/verify_i.py) verified all graph rows against the PS cache and all nearest edges against finite faces. Isolated completed-cache replay matched. Live interruption, second-host recovery and model-specific T12 remain untested.
+
 ## Execution record
 
 For each run preserve fixture ID, input and reference digest, expected and observed values, tolerance source, environment, pass/fail/blocked state, discrepancy, evidence location and rerun ID. A failed test stays visible after a successful rerun.
+
+### Batch K checks
+
+All block acceptance of E-WP03-002 K. See [fixtures](../tests/test_batch_k.py). Exact discrete checks and same-host replay, independent numerical recount within 1e−10 relative and absolute.
+
+- K01–06 · Complete small Hilbert grids must follow the unit Gray path and cover every cell exactly once with face continuity. Check endpoints, clipping, X before Z for tied heights, cell fallback, duplicate retention, random replay and inverse permutations. Failure changes the ordering.
+- K07–12 · Fit symmetric real rows and constants, reverse inputs, reject tiny nonconstant scale, overlap and overflow. Check zero pads, threshold, holes, empty and known masked versus padded losses. Failure confounds representation.
+- K13–18 · Append a real slot of value five (primary squared 1, padded 26), insert it first (21), test absent sentinel exclusion, equal-count parity, invalid PS stop, singleton and zero dispersion, tied scores. Failure invalidates reduction.
+- K19–24 · Require exact locked group and edge alignment, support census, packed reconstruction and independent P1 summaries and P3 recount, followed by isolated artifact replay. Reject changed bytes or leaked inputs.
+
+### Batch L checks
+
+Block acceptance on any failure. Use exact memberships, checksums, permutations and discrete counts. Numerical agreement uses 1e−10 absolute and relative tolerance, except SVD versus covariance integral at 1e−6 relative. Investigate negative eigenvalues beyond roundoff.
+
+- L01–05 · Require locked 2,950 groups, disjoint 2,822/128 split, Batch K packed reconstruction, a single transform per permitted pool, finite 51 × 13 tensors and exact prefix masks.
+- L06–11 · Require identical existence views, known analytic integral, zero contribution from null directions, direct covariance agreement, linear absolute rescaling and invariance to a common slot permutation.
+- L12–17 · Require finite normalised probabilities, direct posterior agreement on selected states, reversible noise permutations, uniform time-zero posterior with correct trace, stable concentrated fixture and exhaustive cardinality mass partition.
+- L18–20 · Reject overlap and forbidden data. Independently recount paired errors, bootstrap intervals and support. Restore and replay in isolation with matching outputs.

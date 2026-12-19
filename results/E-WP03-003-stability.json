@@ -1,0 +1,186 @@
+{
+  "attempt": "A01",
+  "clouds": {
+    "empty_faces": 5058,
+    "faces": 169974,
+    "files": {
+      "points1024.npy": "dcfa0b04052ed6a16919bf9910e8c99433739df626003dd2e55969ad50de80f6",
+      "points2048.npy": "846193c80eb2575762ab3498fe2548717f5bbae56647f1a1c1d2062eae0d5d1c",
+      "points512.npy": "4ab1324cf14398c1424c2131bcebb9c2766f054da99010fa42eb97506766d440"
+    },
+    "groups": 2950,
+    "largest_allocation": 615,
+    "panel": "29e04d2f04492add98429d70e59f529af57a8040ba11b6f6ecf98db1fdeda0f1",
+    "sampler": "c7592e08e923ed2ad1b3e87065ff305f491c007f418598658202c035308e19af"
+  },
+  "date_utc": "2026-12-19",
+  "diagnostic": 2048,
+  "experiment": "E-WP03-003",
+  "paired_summary": {
+    "decreases": 159,
+    "median_after": 0.034823768987390744,
+    "median_before": 0.04055381681926424,
+    "median_ratio_before_over_after": 1.1462542849920765,
+    "over_ten_percent": 130,
+    "query_medians_over_ten_percent": 13
+  },
+  "panel_seed": "3dprimrep-wp03-confirmation-v2",
+  "panel_sha256": "29e04d2f04492add98429d70e59f529af57a8040ba11b6f6ecf98db1fdeda0f1",
+  "population": "274a5716916ead649adc2fee021f9af77cc6603394af165becc96c8570c463b8",
+  "resolution": 1024,
+  "retrieval": {
+    "calibrated": false,
+    "confirmation_used": false,
+    "production": false
+  },
+  "sampling_sha256": "fef49c673fa1e32f4e8573d079ecfa17175ece79ee33fce49d75ea998adfce85",
+  "stability": {
+    "all_zero_transitions": 0,
+    "audit": "53cfad4dbeecc234b67a601e8d4108c602189ba337924bd9683f245932b35492",
+    "boundary": [
+      0,
+      0
+    ],
+    "gates": {
+      "S1": true,
+      "S2": true,
+      "S3": false,
+      "zero_review": true
+    },
+    "inputs": {
+      "experiment": "E-WP03-003",
+      "grade": "8139c02bddfe015507a6a816eeaccfe32fa56a737f18170c16fce8654304a3b6",
+      "panel": "29e04d2f04492add98429d70e59f529af57a8040ba11b6f6ecf98db1fdeda0f1",
+      "pool": "1cb0858f2fead160592abcef447ac60651eeb8f0ea78b6e98b04d7eb6bf28fed",
+      "sampling": "fef49c673fa1e32f4e8573d079ecfa17175ece79ee33fce49d75ea998adfce85"
+    },
+    "overall": {
+      "absolute": {
+        "maximum": 0.011049364912772613,
+        "median": 0.005356240384486729,
+        "p95": 0.008437045838160118
+      },
+      "beyond_twenty": 2,
+      "first_retained": 16,
+      "hits": 147,
+      "local": 48,
+      "median_signed": -0.005356240384486729,
+      "relative": {
+        "maximum": 0.2504870046556922,
+        "median": 0.12759320016985382,
+        "p95": 0.21191318220492805
+      },
+      "unchanged": 86,
+      "valid_pairs": 160,
+      "worst_rank": 22,
+      "zero_transitions": 0
+    },
+    "pairs": {
+      "directed": 47184,
+      "new": 47064,
+      "reused_from_previous": 0,
+      "unique": 47064,
+      "values": "6669b11bd0af7278ef8636c2fbead3ee1be7c087df92965fdf13e2572ed4fabf"
+    },
+    "passed": false,
+    "strata": [
+      {
+        "absolute": {
+          "maximum": 0.011049364912772613,
+          "median": 0.005940802802564864,
+          "p95": 0.009965013851922125
+        },
+        "beyond_twenty": 1,
+        "first_retained": 4,
+        "hits": 34,
+        "local": 12,
+        "median_signed": -0.005940802802564864,
+        "relative": {
+          "maximum": 0.23628237167039204,
+          "median": 0.1277674969559075,
+          "p95": 0.1951818534098256
+        },
+        "unchanged": 21,
+        "valid_pairs": 40,
+        "worst_rank": 22,
+        "zero_transitions": 0
+      },
+      {
+        "absolute": {
+          "maximum": 0.008155923737856133,
+          "median": 0.0056670146252494405,
+          "p95": 0.00679331679680132
+        },
+        "beyond_twenty": 1,
+        "first_retained": 4,
+        "hits": 37,
+        "local": 12,
+        "median_signed": -0.0056670146252494405,
+        "relative": {
+          "maximum": 0.2504870046556922,
+          "median": 0.13105840688560588,
+          "p95": 0.16513827072812542
+        },
+        "unchanged": 17,
+        "valid_pairs": 40,
+        "worst_rank": 21,
+        "zero_transitions": 0
+      },
+      {
+        "absolute": {
+          "maximum": 0.006138939501055426,
+          "median": 0.0048492062798035415,
+          "p95": 0.005994179982317133
+        },
+        "beyond_twenty": 0,
+        "first_retained": 4,
+        "hits": 38,
+        "local": 12,
+        "median_signed": -0.0048492062798035415,
+        "relative": {
+          "maximum": 0.22324996494462035,
+          "median": 0.13434552758005253,
+          "p95": 0.21944041116957216
+        },
+        "unchanged": 22,
+        "valid_pairs": 40,
+        "worst_rank": 13,
+        "zero_transitions": 0
+      },
+      {
+        "absolute": {
+          "maximum": 0.00850333326644058,
+          "median": 0.005567118577346888,
+          "p95": 0.007727707304806113
+        },
+        "beyond_twenty": 0,
+        "first_retained": 4,
+        "hits": 38,
+        "local": 12,
+        "median_signed": -0.005567118577346888,
+        "relative": {
+          "maximum": 0.19469166921648035,
+          "median": 0.11148820426076504,
+          "p95": 0.1856421157180934
+        },
+        "unchanged": 26,
+        "valid_pairs": 40,
+        "worst_rank": 11,
+        "zero_transitions": 0
+      }
+    ]
+  },
+  "stability_sha256": "f0dc88718c1395315a6541a55893c72f07690b8bc97ac1b447861bd6f84e25a5",
+  "status": "STOPPED S3",
+  "strata": [
+    "3-6",
+    "7-10",
+    "11-16",
+    "17+"
+  ],
+  "thresholds": {
+    "max_relative": 0.1,
+    "min_hits": 144,
+    "min_local": 46
+  }
+}
